@@ -20,10 +20,24 @@
    }
   }
  ],
- "aviso":"",
- "rodou":1798492230,
+ "aviso":"O vídeo de hoje já foi feito.",
+ "rodou":1798492700,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
+ },
+ "eleven":{
+  "plano":"starter",
+  "usado":3931,
+  "total":30094,
+  "renova":1800374788,
+  "livre":26163,
+  "dias":22,
+  "custo":930,
+  "cabem":26,
+  "por_dia":1189,
+  "por_mes":32,
+  "quando":1798492700,
+  "custo_letra":1.0
  }
 }
