@@ -62,7 +62,7 @@ def main():
         if tem_voz: creditos(R, agora)
         if not CFG['ligado']: para('Robô pausado.')
         if any(v['dia'] == hoje for v in R['videos']): para('O vídeo de hoje já foi feito.')
-        if not tem_voz: para('Falta o segredo ELEVENLABS_API_KEY.', True)
+        if not tem_voz and not (pend / 'voz.mp3').exists(): para('Falta o segredo ELEVENLABS_API_KEY.', True)
         if not tem_b: para('Falta o segredo BUFFER_API_KEY.', True)
         if 'tiktok' not in canais: para('Conecte o TikTok no Buffer.', True)
         if ag > vaga - timedelta(minutes=4): para('O horário de hoje já passou. Volta amanhã.')
@@ -98,7 +98,8 @@ def main():
     if CFG['postar_youtube'] and 'youtube' in canais:
         try: p['posts']['youtube'] = B.postar(canais['youtube'], f'{CFG["descricao"]}\n\n{CFG["hashtags"]}', quando, mp4, nome, {'youtube': {'title': f'{z["n"]} | Pina e a lei da suposição'[:95], 'categoryId': CFG['categoria'], 'type': 'short', 'privacy': CFG['privacidade'], 'madeForKids': False}}); print('YouTube agendado.')
         except RuntimeError as e: print('::warning::YouTube:', e)
-    creditos(R, agora); gravar('robo.json', R)
+    if tem_voz: creditos(R, agora)
+    gravar('robo.json', R)
 
 
 if __name__ == '__main__':
