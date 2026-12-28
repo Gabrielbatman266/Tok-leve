@@ -1,4 +1,6 @@
-"""Leva um video do TikTok para o YouTube Shorts nos dias em que a vaga nao e da Pina."""
+"""Leva um video por dia do TikTok para o YouTube Shorts, de manha cedo.
+O Buffer divide uma cota de Shorts entre todos os usuarios. Ela zera as 5h de Brasilia e pode acabar durante o dia.
+No plano gratis, cada canal posta 1 Short a cada 24 horas."""
 import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,6 +16,7 @@ UP = os.environ.get("BUFFER_UPLOAD", "https://uploads.buffer.com/uploads")
 CHAVE = os.environ.get("BUFFER_API_KEY", "").strip()
 TESTE = os.environ.get("TESTE", "").lower() in ("1", "true")
 SOM = ("som original", "original sound", "son original", "originalton", "sonido original")
+COTA = re.compile(r"limit|quota|maximum|paused|pause", re.I)
 PALAVRAO = re.compile(r"\b(foda\w*|fod\w+|caralh\w*|porra\w*|put[ao]s?|merda\w*|cacete|bucet\w*|cu)\b", re.I)
 
 
@@ -80,6 +83,13 @@ def escolher(videos, est):
     agora = time.time()
     so_sucessos = datetime.now(BR).date().isoformat() <= CFG.get("youtube_so_sucessos_ate", "")
     novos = [] if so_sucessos else [v for v in novos if agora - v["timestamp"] < 3 * 86400]
+    modo = CFG.get("youtube_modo", "alternar")
+    if not so_sucessos and (modo == "pina" or modo == "alternar" and datetime.now(BR).toordinal() % 2 == 1):
+        frescos = [v for v in pode if agora - (v.get("timestamp") or 0) < 3 * 86400 and perto(v, pina)]
+        if frescos:
+            return max(frescos, key=lambda v: v["timestamp"]), "Pina nova"
+        if modo == "pina":
+            return None, ""
     if novos:
         return min(novos, key=lambda v: v["timestamp"]), "novo"
     if CFG["postar_antigos"]:
@@ -137,8 +147,26 @@ def devolver_falhas(org, ch, est):
     for vid, p in list(est["postados"].items()):
         if p["buffer"] in erros:
             print(f"::warning::{p['titulo']} falhou no YouTube: {erros[p['buffer']]}")
-            est["falhas"][vid] = est["falhas"].get(vid, 0) + 1
+            if not COTA.search(erros[p["buffer"]] or ""):  # cota cheia nao e culpa do video
+                est["falhas"][vid] = est["falhas"].get(vid, 0) + 1
             del est["postados"][vid]
+            if est["ultimo_dia"] == p["dia"]:
+                est["ultimo_dia"] = ""
+
+
+def hora_livre(est, agora):
+    """Daqui a 10 min, ou 24h10 depois do ultimo Short. None se isso cair depois do meio-dia: pula o dia e volta para a madrugada."""
+    q = agora + timedelta(minutes=10)
+    ult = max((p.get("quando", 0) for p in est["postados"].values()), default=0)
+    q = max(q, datetime.fromtimestamp(ult, BR) + timedelta(hours=24, minutes=10))
+    return q if q <= agora.replace(hour=12, minute=0, second=0, microsecond=0) else None
+
+
+def no_canal(nome):
+    """Titulos que ja estao no canal, para nao repetir um video postado a mao."""
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-I", "1:60", "--print", "title",
+                        f"https://www.youtube.com/@{CFG['youtube']}/shorts"], capture_output=True, text=True)
+    return {t.strip().lower() for t in r.stdout.splitlines() if t.strip()}
 
 
 def salvar(est):
@@ -149,25 +177,22 @@ def main():
     agora = datetime.now(BR)
     est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {
         "inicio": int(agora.timestamp()) - 86400, "ultimo_dia": "", "postados": {}, "falhas": {}}
-    h, m = map(int, CFG["horario"].split(":"))
-    vaga = agora.replace(hour=h, minute=m, second=0, microsecond=0)
-    hoje = vaga.date().isoformat()
-    org = ch = None
-    if PINA.exists() and any(p["dia"] == hoje and p["posts"].get("youtube") for p in json.loads(PINA.read_text(encoding="utf-8"))["videos"]):
-        return print("O YouTube de hoje ja tem a Pina.")
+    hoje = agora.date().isoformat()
+    org = ch = vaga = None
     if not CFG["ligado"] or not CFG["postar_youtube"]:
         return print("YouTube desligado.")
     if not TESTE:
         if not CHAVE:
             return print("Sem BUFFER_API_KEY.")
-        if est["ultimo_dia"] == hoje:
-            return print("O video de hoje ja foi agendado.")
-        if agora > vaga - timedelta(minutes=10):
-            return print("O horario de hoje ja passou. Volta amanha.")
         org, ch, nome = canal()
         print("Canal:", nome)
         devolver_falhas(org, ch, est)
         salvar(est)
+        if est["ultimo_dia"] == hoje:
+            return print("O video de hoje ja foi agendado.")
+        vaga = hora_livre(est, agora)
+        if not vaga:
+            return print("Sem horario livre hoje de manha. Volta amanha cedo.")
 
     v, tipo = escolher(lista(), est)
     if not v:
@@ -186,6 +211,11 @@ def main():
                         "-map_metadata", "-1", "-movflags", "+faststart", final], check=True)
         legenda = v.get("description") or v.get("title") or ""
         tit = titulo(ouvir(final, t), legenda)
+        if tit != CFG["titulo_reserva"] and tit.lower() in no_canal(CFG["youtube"]) and not TESTE:
+            est["postados"][v["id"]] = {"buffer": "", "titulo": tit, "dia": hoje, "quando": 0}
+            salvar(est)
+            print("Esse video ja esta no canal. Indo para o proximo.")
+            return main()
         tags = list(dict.fromkeys(x.lower() for x in re.findall(r"#\w+", legenda)))[:5]
         desc = "\n\n".join(x for x in (tit, CFG["descricao"], " ".join(tags)) if x)
         print(f"Titulo: {tit}\n---\n{desc}\n---\n{final.stat().st_size / 1e6:.1f} MB")
@@ -199,10 +229,10 @@ def main():
                     "metadata": {"youtube": {"title": tit, "categoryId": CFG["categoria"], "type": "short",
                                              "privacy": CFG["privacidade"], "madeForKids": False}}}})["createPost"]
         if not r.get("post"):
-            if "maximum number of posts" in str(r.get("message")):
-                return print("::warning::O Buffer esta sem vaga de YouTube hoje. Volta amanha.")
+            if COTA.search(str(r.get("message"))):
+                return print("::warning::O Buffer esta sem vaga de YouTube agora: " + str(r.get("message")))
             sys.exit("O Buffer recusou o post: " + str(r.get("message")))
-    est["postados"][v["id"]] = {"buffer": r["post"]["id"], "titulo": tit, "dia": hoje}
+    est["postados"][v["id"]] = {"buffer": r["post"]["id"], "titulo": tit, "dia": hoje, "quando": int(vaga.timestamp())}
     est["ultimo_dia"] = hoje
     salvar(est)
     print(f"Agendado para {vaga:%d/%m %H:%M}.")

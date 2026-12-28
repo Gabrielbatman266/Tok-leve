@@ -38,11 +38,6 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           TESTE: ${{ inputs.testar_repost }}
-      - name: YouTube nos dias sem Pina
-        if: ${{ !inputs.teste && !inputs.testar_repost }}
-        run: python youtube.py
-        env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       - name: Guardar o vídeo por 14 dias
         if: always()
         uses: actions/upload-artifact@v4

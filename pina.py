@@ -97,12 +97,7 @@ def main():
     quando = vaga.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'); nome = f'pina-{hoje}.mp4'
     p = dict(dia=hoje, h=z['h'], nome=z['n'], texto=z['x'], letras=len(z['x']), gasto=z.get('gasto', 0), modelo=z.get('mod', ''), dur=dur, prev=[round(z['baixo']), round(z['alto'])], chance=round(z['ch'], 3), quando=int(vaga.timestamp()), posts={})
     p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. {CFG["hashtags"]}', quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
-    # o Buffer aceita 1 Short por dia: alternar = um dia Pina, no outro um video do TikTok (youtube.py)
-    vez = CFG.get('youtube_modo', 'pina'); vez = vez == 'pina' or (vez == 'alternar' and ag.toordinal() % 2 == 0)
-    vez = vez and hoje > CFG.get('youtube_so_sucessos_ate', '')
-    if CFG['postar_youtube'] and vez and 'youtube' in canais:
-        try: p['posts']['youtube'] = B.postar(canais['youtube'], f'{CFG["descricao"]}\n\n{CFG["hashtags"]}', quando, mp4, nome, {'youtube': {'title': f'{z["n"]} | Pina e a lei da suposição'[:95], 'categoryId': CFG['categoria'], 'type': 'short', 'privacy': CFG['privacidade'], 'madeForKids': False}}); print('YouTube agendado.')
-        except RuntimeError as e: print('::warning::YouTube:', e)
+    # o YouTube sai de manha cedo, pelo youtube.py: a cota do Buffer zera as 5h
     if tem_voz: creditos(R, agora)
     gravar('robo.json', R)
 
