@@ -26,6 +26,10 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 2. Em `cenas.py`, crie a mesma chave em `V` com cenário, celular ou objeto e letreiros.
 3. Rode `python prova.py ID000` e olhe a folha.
 
+## TikTok
+
+`tiktok_modo`: `alternar` = um dia Pina nova, no outro um video antigo que deu certo (`repost.py`); `pina` = Pina todo dia. Se os 3 ultimos repostes renderem menos de 40% do normal, o robo para de repostar sozinho (`dados/repost.json`, campo `parou`).
+
 ## YouTube
 
 O Buffer aceita 1 Short por dia. Em `config.json`, `youtube_modo` decide a vaga: `alternar` (um dia Pina, no outro o video mais visto do TikTok que ainda nao foi), `pina` (sempre a Pina) ou `tiktok` (sempre os videos do TikTok). Ate a data de `youtube_so_sucessos_ate`, vao so os mais vistos do TikTok.

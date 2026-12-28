@@ -70,6 +70,8 @@ def escolher(videos, est):
     feitos = {**est["postados"], **{p["tt"]: 1 for p in pina if p.get("tt") and p["posts"].get("youtube")}}
     perto = lambda v, ps: any(-900 <= (v.get("timestamp") or 0) - p["quando"] <= 14400 for p in ps)
     videos = [v for v in videos if not perto(v, [p for p in pina if p["posts"].get("youtube")])]
+    rp = AQUI / "dados/repost.json"; rp = json.loads(rp.read_text(encoding="utf-8"))["feitos"] if rp.exists() else []
+    videos = [v for v in videos if not perto(v, rp)]  # a copia repostada nao vai duas vezes para o YouTube
     pode = [v for v in videos if v["id"] not in feitos and v["id"] not in CFG["pular"]
             and est["falhas"].get(v["id"], 0) < 2
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180

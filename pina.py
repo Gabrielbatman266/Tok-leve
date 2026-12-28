@@ -62,6 +62,8 @@ def main():
         if tem_voz: creditos(R, agora)
         if not CFG['ligado']: para('Robô pausado.')
         if any(v['dia'] == hoje for v in R['videos']): para('O vídeo de hoje já foi feito.')
+        import repost
+        if repost.dia_de_repost(ag.date()): para('Hoje é dia de repostar um vídeo seu que deu certo.')
         if not tem_voz and not (pend / 'voz.mp3').exists(): para('Falta o segredo ELEVENLABS_API_KEY.', True)
         if not tem_b: para('Falta o segredo BUFFER_API_KEY.', True)
         if 'tiktok' not in canais: para('Conecte o TikTok no Buffer.', True)
