@@ -194,6 +194,8 @@ def main():
                     "metadata": {"youtube": {"title": tit, "categoryId": CFG["categoria"], "type": "short",
                                              "privacy": CFG["privacidade"], "madeForKids": False}}}})["createPost"]
         if not r.get("post"):
+            if "maximum number of posts" in str(r.get("message")):
+                return print("::warning::O Buffer esta sem vaga de YouTube hoje. Volta amanha.")
             sys.exit("O Buffer recusou o post: " + str(r.get("message")))
     est["postados"][v["id"]] = {"buffer": r["post"]["id"], "titulo": tit, "dia": hoje}
     est["ultimo_dia"] = hoje
