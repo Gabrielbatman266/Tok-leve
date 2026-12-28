@@ -4,6 +4,7 @@
   "horario": "19:30",
   "postar_youtube": true,
   "youtube_modo": "alternar",
+  "youtube_so_sucessos_ate": "2027-01-11",
   "voz": "CstacWqMhJQlnfLPxRG4",
   "modelo": "eleven_v3",
   "modelo_economico": "eleven_flash_v2_5",

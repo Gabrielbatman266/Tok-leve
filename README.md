@@ -28,4 +28,4 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 
 ## YouTube
 
-O Buffer aceita 1 Short por dia. Em `config.json`, `youtube_modo` decide a vaga: `alternar` (um dia Pina, no outro o video mais visto do TikTok que ainda nao foi), `pina` (sempre a Pina) ou `tiktok` (sempre os videos do TikTok).
+O Buffer aceita 1 Short por dia. Em `config.json`, `youtube_modo` decide a vaga: `alternar` (um dia Pina, no outro o video mais visto do TikTok que ainda nao foi), `pina` (sempre a Pina) ou `tiktok` (sempre os videos do TikTok). Ate a data de `youtube_so_sucessos_ate`, vao so os mais vistos do TikTok.

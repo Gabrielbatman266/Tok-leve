@@ -75,6 +75,9 @@ def escolher(videos, est):
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180
             and (v.get("track") or "").lower().startswith(SOM)]
     novos = [v for v in pode if (v.get("timestamp") or 0) >= est["inicio"] and not perto(v, pina)]  # Pina do robo entra pela fila de mais vistos
+    agora = time.time()
+    so_sucessos = datetime.now(BR).date().isoformat() <= CFG.get("youtube_so_sucessos_ate", "")
+    novos = [] if so_sucessos else [v for v in novos if agora - v["timestamp"] < 3 * 86400]
     if novos:
         return min(novos, key=lambda v: v["timestamp"]), "novo"
     if CFG["postar_antigos"]:

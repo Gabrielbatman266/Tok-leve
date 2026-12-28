@@ -97,6 +97,7 @@ def main():
     p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. {CFG["hashtags"]}', quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
     # o Buffer aceita 1 Short por dia: alternar = um dia Pina, no outro um video do TikTok (youtube.py)
     vez = CFG.get('youtube_modo', 'pina'); vez = vez == 'pina' or (vez == 'alternar' and ag.toordinal() % 2 == 0)
+    vez = vez and hoje > CFG.get('youtube_so_sucessos_ate', '')
     if CFG['postar_youtube'] and vez and 'youtube' in canais:
         try: p['posts']['youtube'] = B.postar(canais['youtube'], f'{CFG["descricao"]}\n\n{CFG["hashtags"]}', quando, mp4, nome, {'youtube': {'title': f'{z["n"]} | Pina e a lei da suposição'[:95], 'categoryId': CFG['categoria'], 'type': 'short', 'privacy': CFG['privacidade'], 'madeForKids': False}}); print('YouTube agendado.')
         except RuntimeError as e: print('::warning::YouTube:', e)
