@@ -1,4 +1,4 @@
-"""Reserva do YouTube: nos dias sem video da Pina, leva um video seu do TikTok para o Shorts."""
+"""Leva um video do TikTok para o YouTube Shorts nos dias em que a vaga nao e da Pina."""
 import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -67,14 +67,14 @@ def lista():
 
 def escolher(videos, est):
     pina = json.loads(PINA.read_text(encoding="utf-8"))["videos"] if PINA.exists() else []
-    feitos = {**est["postados"], **{p["tt"]: 1 for p in pina if p.get("tt")}}
-    perto = lambda v: any(-900 <= (v.get("timestamp") or 0) - p["quando"] <= 14400 for p in pina)
-    videos = [v for v in videos if not perto(v)]
+    feitos = {**est["postados"], **{p["tt"]: 1 for p in pina if p.get("tt") and p["posts"].get("youtube")}}
+    perto = lambda v, ps: any(-900 <= (v.get("timestamp") or 0) - p["quando"] <= 14400 for p in ps)
+    videos = [v for v in videos if not perto(v, [p for p in pina if p["posts"].get("youtube")])]
     pode = [v for v in videos if v["id"] not in feitos and v["id"] not in CFG["pular"]
             and est["falhas"].get(v["id"], 0) < 2
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180
             and (v.get("track") or "").lower().startswith(SOM)]
-    novos = [v for v in pode if (v.get("timestamp") or 0) >= est["inicio"]]
+    novos = [v for v in pode if (v.get("timestamp") or 0) >= est["inicio"] and not perto(v, pina)]  # Pina do robo entra pela fila de mais vistos
     if novos:
         return min(novos, key=lambda v: v["timestamp"]), "novo"
     if CFG["postar_antigos"]:

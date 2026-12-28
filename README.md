@@ -25,3 +25,7 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 1. Em `motor/roteiros.js`, copie um bloco de `H` (dor, metáfora do Jeff, virada, Pina, Luca, fecho; 2 opções de cada, com os índices combinando).
 2. Em `cenas.py`, crie a mesma chave em `V` com cenário, celular ou objeto e letreiros.
 3. Rode `python prova.py ID000` e olhe a folha.
+
+## YouTube
+
+O Buffer aceita 1 Short por dia. Em `config.json`, `youtube_modo` decide a vaga: `alternar` (um dia Pina, no outro o video mais visto do TikTok que ainda nao foi), `pina` (sempre a Pina) ou `tiktok` (sempre os videos do TikTok).

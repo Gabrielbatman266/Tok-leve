@@ -3,6 +3,7 @@
   "tiktok": "jeffinsane",
   "horario": "19:30",
   "postar_youtube": true,
+  "youtube_modo": "alternar",
   "voz": "CstacWqMhJQlnfLPxRG4",
   "modelo": "eleven_v3",
   "modelo_economico": "eleven_flash_v2_5",
