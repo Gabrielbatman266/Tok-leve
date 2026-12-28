@@ -1,0 +1,47 @@
+name: Vídeo do dia
+on:
+  schedule:            # Brasilia: 15:23, 16:53 e 18:23. Os dois ultimos so agem se o anterior falhou. 23:23 so mede.
+    - cron: "23 18,2 * * *"
+    - cron: "53 19 * * *"
+    - cron: "23 21 * * *"
+  workflow_dispatch:
+    inputs:
+      teste: { description: "Só testar: faz o vídeo, não posta", type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: pina, cancel-in-progress: false }
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-small }
+      - name: Instalar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg libcairo2-dev pkg-config fonts-dejavu-core >/dev/null
+          mkdir -p ~/.fonts && cp fontes/*.ttf ~/.fonts/ && fc-cache -f
+          pip install -q -U "yt-dlp[default,curl-cffi]" && pip install -q pycairo numpy faster-whisper
+      - name: Fazer e postar
+        run: python pina.py
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TESTE: ${{ inputs.teste }}
+      - name: YouTube nos dias sem Pina
+        if: ${{ !inputs.teste }}
+        run: python youtube.py
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      - name: Guardar o vídeo por 14 dias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: video, path: saida/video.mp4, if-no-files-found: ignore, retention-days: 14 }
+      - name: Salvar métricas
+        if: always()
+        run: |
+          git config user.name "robo-da-pina"; git config user.email "robo@users.noreply.github.com"
+          git add -A dados pendente 2>/dev/null || git add -A dados
+          git diff --cached --quiet || { git commit -qm "Métricas e vídeo do dia"; git pull -q --rebase; git push -q; }

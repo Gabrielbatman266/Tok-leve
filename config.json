@@ -1,0 +1,24 @@
+{
+  "ligado": true,
+  "tiktok": "jeffinsane",
+  "horario": "19:30",
+  "postar_youtube": true,
+  "voz": "CstacWqMhJQlnfLPxRG4",
+  "modelo": "eleven_v3",
+  "modelo_economico": "eleven_flash_v2_5",
+  "max_letras": 1000,
+  "convite": "cartas",
+  "sem_palavrao": false,
+  "reserva_creditos": 0,
+  "hashtags": "#leidasuposicao #magia #psicologia #mentalidade",
+  "youtube_antigos": {
+    "postar_antigos": true,
+    "antigos_so_com_hashtag": ["leidasuposi", "mentalidade", "magia", "manifesta"],
+    "min_segundos": 15,
+    "pular": []
+  },
+  "titulo_reserva": "Lei da suposição na prática",
+  "descricao": "Lei da suposição com o Jeff. No TikTok: @jeffinsane",
+  "privacidade": "public",
+  "categoria": "27"
+}

@@ -1,0 +1,20 @@
+import cairo, desenho as D
+s = cairo.ImageSurface(cairo.FORMAT_RGB24, 2160, 1920); c = cairo.Context(s)
+def q(i, f):
+    c.save(); c.translate((i % 4) * 540, (i // 4) * 960); c.rectangle(0, 0, 540, 960); c.clip(); c.scale(.5, .5); f(); c.restore()
+def bg(n): c.set_source_surface(D.fundo(n), -120, 0); c.paint()
+P = D.POSES
+def a(): bg('rua-tarde'); D.ator(c, 'pina', 330, 1530, 1, 1, e='raiva', pose=P['cima'], fala=.8); D.ator(c, 'luca', 790, 1530, 1, 1, e='choque'); D.titulo(c, 'TACA O FODA-SE', 540, 300, 120); D.fita(c, 'PRO LUCA, CARALHO!', 540, 450, 84)
+def b(): bg('quarto-noite'); D.ator(c, 'pina', 560, 1560, 1.35, 1, rim='#8fb6ff', e='choro', pose=P['celular'], extra='celular')
+def d(): bg('laje-tarde'); D.ator(c, 'pina', 300, 1560, 1, 1, e='choque', olha=(1, -.4)); D.ator(c, 'jeff', 760, 1560, 1.15, 1, e='confiante', pose=P['apontaE'], fala=.5)
+def e(): bg('laje-dia'); D.ator(c, 'jeff', 540, 1600, 1.5, 1, pose=P['cruzado']); D.titulo(c, 'EU FALEI.', 540, 300, 170, 'amarelo')
+def f(): bg('rua-dia'); D.ator(c, 'luca', 330, 1530, 1, 1, e='amor', pose=P['flor'], extra='flor'); D.ator(c, 'pina', 760, 1530, 1.1, 1, e='confiante', pose=P['cintura'], olha=(-1, 0))
+def g(): bg('quarto-noite'); D.celular(c, 540, 900, 1.15, 3, dict(tipo='conversa', status='digitando...', digitando=1, msgs=[('eu', 'oi, tudo bem?', 0), ('eu', 'sumiu...', .5)]))
+def h(): bg('praia-noite'); D.fogos(c, 1.3); D.ator(c, 'pina', 540, 1650, 1.25, 1, e='feliz', pose=P['cima'], rim='#ffb0e0')
+def i(): bg('festa'); D.ator(c, 'pina', 540, 1580, 1.2, 1, e='triste', pose=P['celular'], extra='celular'); D.objeto(c, 'bolo', 850, 1420, .7, 1)
+for n, fn in enumerate((a, b, d, e, f, g, h, i)): q(n, fn)
+s.write_to_png('/tmp/folha.png')
+O = 'controle claquete copia podio cadeira bolo agenda migalha volante votacao pizza passagem relogio1111 rodape capa espelho apagando batom fechadura conta mala lista cartas coracao semaforo guarda museu fila bateria porta gps'.split()
+s = cairo.ImageSurface(cairo.FORMAT_RGB24, 2000, 1000); c = cairo.Context(s); D.cor(c, '#5a3aa8'); c.paint()
+for n, o in enumerate(O): D.objeto(c, o, 125 + n % 8 * 250, 125 + n // 8 * 250, .46, 1.2)
+s.write_to_png('/tmp/obj.png')

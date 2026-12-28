@@ -1,1 +1,27 @@
-# Tok-leve
+# Tok Leve: robô da Pina
+
+Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra com o Will, anima e agenda no TikTok e no YouTube. Não gasta Claude. Gasta cerca de 930 créditos do ElevenLabs por vídeo.
+
+## Ligar
+1. Conecte TikTok e YouTube no Buffer: https://publish.buffer.com/settings/channels
+2. Em Settings > Secrets and variables > Actions, crie `BUFFER_API_KEY` e `ELEVENLABS_API_KEY`.
+3. Em Actions > "Vídeo do dia" > Run workflow, marque "Só testar" na primeira vez. O vídeo sai em Artifacts. O teste gasta a voz, que fica guardada em `pendente/` e é usada no próximo post.
+
+## Mudar (`config.json`)
+- `ligado`: `false` pausa. `horario`: hora do post em Brasília, entre 18:40 e 22:50.
+- `max_letras`: limite de letras por roteiro (1 letra = 1 crédito).
+- `convite`: `cartas`, `consultoria` ou `nao`. `sem_palavrao`: `true` troca por "dane-se".
+
+## Regras de gasto
+- Uma geração de voz por vídeo. Se o post falhar, a voz paga é reaproveitada.
+- Se os créditos não fecham o mês, o roteiro encurta. Se ainda não fechar, usa a voz econômica (metade do preço).
+
+## Arquivos
+- `motor/roteiros.js`: histórias. `cenas.py`: o que aparece em cada história. `desenho.py`: personagens, cenários e objetos.
+- `video.py pasta --so`: folha com uma imagem por cena. `prova.py id`: testa uma história sem gastar voz.
+- `dados/robo.json`: posts, gastos e medidas de cada vídeo.
+
+## História nova
+1. Em `motor/roteiros.js`, copie um bloco de `H` (dor, metáfora do Jeff, virada, Pina, Luca, fecho; 2 opções de cada, com os índices combinando).
+2. Em `cenas.py`, crie a mesma chave em `V` com cenário, celular ou objeto e letreiros.
+3. Rode `python prova.py ID000` e olhe a folha.
