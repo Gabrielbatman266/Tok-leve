@@ -1,5 +1,29 @@
 {
- "videos":[],
+ "videos":[
+  {
+   "dia":"2026-12-28",
+   "h":"virada",
+   "nome":"Virada do ano",
+   "texto":"Taca o foda-se e vira esse ano, caralho! A Pina fez a lista do ano novo. Um: Luca. Dois: Luca. Três: beber mais água. Era a mesma lista do ano anterior, só que mais amassada. Até que ela foi falar com o Jeff, o cara mais inteligente do mundo. Pina, isso não é pedido, é cobrança atrasada. Quem repete a lista assume a mesma história. E a realidade só obedece. Rasga a lista. Escreve: já é meu. Então taca, caralho! Passou com outra? Foda-se! Ele não mandou feliz ano novo? Foda-se! Todo mundo beijou menos você? Foda-se! E a Pina tacou. Rasgou a lista, entrou no mar de roupa e saiu de lá outra mulher. Dia três de janeiro o Luca bateu na porta: pensei em você a virada inteira. E ela: que virada boa, né? Eu falei. O de fora corre atrás do de dentro. Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio. Entra no ano já tendo. Taca o foda-se, porra!",
+   "letras":890,
+   "gasto":683,
+   "modelo":"eleven_v3",
+   "dur":65,
+   "prev":[
+    454,
+    2748
+   ],
+   "chance":0.112,
+   "quando":1798497000,
+   "posts":{
+    "tiktok":"6b32d07dfc98c37142546190"
+   }
+  }
+ ],
  "aviso":"",
- "rodou":1798490424
+ "rodou":1798492230,
+ "canais":{
+  "tiktok":"jeffinsane",
+  "youtube":"JeffInsane"
+ }
 }
