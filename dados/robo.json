@@ -17,11 +17,22 @@
    "quando":1798497000,
    "posts":{
     "tiktok":"6b32d07dfc98c37142546190"
-   }
+   },
+   "tt":"7724485859445214485",
+   "medidas":[
+    [
+     1798515930,
+     733,
+     141,
+     1,
+     4,
+     16
+    ]
+   ]
   }
  ],
- "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798492700,
+ "aviso":"Hoje é dia de repostar um vídeo seu que deu certo.",
+ "rodou":1798515930,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -37,7 +48,7 @@
   "cabem":26,
   "por_dia":1189,
   "por_mes":32,
-  "quando":1798492700,
+  "quando":1798515930,
   "custo_letra":1.0
  }
 }
