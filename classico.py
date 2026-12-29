@@ -488,7 +488,7 @@ def papel(c, T):
         for sinal, forca in ((-1, 8.5), (1, 6)):
             st = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_A8, ww); b = np.zeros((hh, st), np.uint8); b[:, :ww] = np.clip(np.clip(z * sinal, 0, 4) * forca, 0, 60); buf = bytearray(b.tobytes()); _pap.append((cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, ww, hh, st), buf))
         b = np.zeros((hh, st), np.uint8); b[:, :ww] = vin * 118; buf = bytearray(b.tobytes()); _pap.append((cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_A8, ww, hh, st), buf))
-    q = int(T * 6) % 4; dx, dy = ((0, 0), (-37, -12), (-14, -51), (-58, -30))[q]; c.identity_matrix()
+    dx, dy = -14, -30; c.identity_matrix()   # papel parado: mexer o grao dobrava o tamanho do arquivo
     cor(c, '#3a1c0c'); c.mask_surface(_pap[2][0], -32, -32); c.mask_surface(_pap[0][0], dx, dy); cor(c, '#fff8e4'); c.mask_surface(_pap[1][0], dx, dy)
 D.papel = papel
 D.vinheta = lambda c, forca=1: None
