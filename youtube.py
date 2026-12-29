@@ -16,7 +16,7 @@ UP = os.environ.get("BUFFER_UPLOAD", "https://uploads.buffer.com/uploads")
 CHAVE = os.environ.get("BUFFER_API_KEY", "").strip()
 TESTE = os.environ.get("TESTE", "").lower() in ("1", "true")
 SOM = ("som original", "original sound", "son original", "originalton", "sonido original")
-COTA = re.compile(r"limit|quota|maximum|paused|pause", re.I)
+COTA = re.compile(r"limit|quota|maximum|pause|not available|upgrade", re.I)
 PALAVRAO = re.compile(r"\b(foda\w*|fod\w+|caralh\w*|porra\w*|put[ao]s?|merda\w*|cacete|bucet\w*|cu)\b", re.I)
 
 
@@ -230,7 +230,7 @@ def main():
                                              "privacy": CFG["privacidade"], "madeForKids": False}}}})["createPost"]
         if not r.get("post"):
             if COTA.search(str(r.get("message"))):
-                return print("::warning::O Buffer esta sem vaga de YouTube agora: " + str(r.get("message")))
+                return print("::warning::O Buffer nao aceitou YouTube automatico agora: " + str(r.get("message")))
             sys.exit("O Buffer recusou o post: " + str(r.get("message")))
     est["postados"][v["id"]] = {"buffer": r["post"]["id"], "titulo": tit, "dia": hoje, "quando": int(vaga.timestamp())}
     est["ultimo_dia"] = hoje
