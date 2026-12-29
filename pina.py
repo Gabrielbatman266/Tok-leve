@@ -96,7 +96,7 @@ def main():
     if TESTE: return print('TESTE: nada foi postado.')
     quando = vaga.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'); nome = f'pina-{hoje}.mp4'
     p = dict(dia=hoje, h=z['h'], nome=z['n'], texto=z['x'], letras=len(z['x']), gasto=z.get('gasto', 0), modelo=z.get('mod', ''), dur=dur, prev=[round(z['baixo']), round(z['alto'])], chance=round(z['ch'], 3), quando=int(vaga.timestamp()), posts={})
-    p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. {CFG["hashtags"]}', quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
+    p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. ' + (CFG.get('chamada', '') + ' ' if CFG.get('chamada') else '') + CFG['hashtags'], quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
     # o YouTube sai de manha cedo, pelo youtube.py: a cota do Buffer zera as 5h
     if tem_voz: creditos(R, agora)
     gravar('robo.json', R)

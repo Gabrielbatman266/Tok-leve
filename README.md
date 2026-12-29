@@ -10,6 +10,7 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 ## Mudar (`config.json`)
 - `ligado`: `false` pausa. `horario`: hora do post em Brasília, entre 18:40 e 22:50.
 - `max_letras`: limite de letras por roteiro (1 letra = 1 crédito).
+- `chamada`: frase da legenda no TikTok (vazio desliga). `chamada_no_reposte`: escreve a chamada nos últimos 5 s dos repostes.
 - `convite`: `cartas`, `consultoria` ou `nao`. `sem_palavrao`: `true` troca por "dane-se".
 
 ## Regras de gasto

@@ -52,6 +52,24 @@ def escolher(videos, e, agora):
     return max(pode, key=lambda v: v["view_count"]) if pode else None
 
 
+def chamada(orig, seg=5.0):
+    """escreve a chamada nos ultimos segundos do reposte, sem mexer no som nem no resto do video"""
+    j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height:format=duration", "-of", "json", str(orig)], capture_output=True, text=True, check=True).stdout)
+    d = float(j["format"]["duration"]); alt = int(j["streams"][0]["height"])
+    fonte = Y.AQUI / "fontes/BowlbyOne-Regular.ttf"; ini = max(0, d - seg)
+    faixa = lambda t, y, cor: (f"drawtext=fontfile='{fonte}':text='{t}':fontsize=h/28:fontcolor=0x1c1203:box=1:boxcolor={cor}:boxborderw={alt // 90}:x=(w-tw)/2:y=h*{y}:enable='gte(t,{ini:.2f})'")
+    return ["-vf", faixa("SUAS 3 CARTAS GRÁTIS", .13, "0xffd23f") + "," + faixa("LINK NA BIO", .19, "0x7be0a0")]
+
+
+def ja_chama(v):
+    """video que ja fala do link da bio nao precisa de outra chamada na tela"""
+    for n in ("videos.json", "novos.json"):
+        a = Y.AQUI / "dados" / n
+        for x in json.loads(a.read_text(encoding="utf-8")) if a.exists() else []:
+            if x["id"] == v["id"] and "link da bio" in (x.get("x", "") + " " + x.get("fim", "")).lower(): return True
+    return False
+
+
 def main():
     ag = datetime.now(BR); agora = time.time(); hoje = ag.date().isoformat(); e = estado()
     h, m = map(int, CFG["horario"].split(":")); vaga = ag.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -71,9 +89,12 @@ def main():
         t = Path(t); r = Y.ytdlp("-o", str(t / "o.%(ext)s"), "-f", "b[vcodec!=none]", link); orig = next(t.glob("o.*"), None)
         if r.returncode or not orig: sys.exit("Download falhou:\n" + r.stderr[-800:])
         mp4 = t / "v.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", "5000k", "-bufsize", "10000k",
+        vf = chamada(orig) if CFG.get("chamada_no_reposte") and not ja_chama(v) else []
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, *vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", "5000k", "-bufsize", "10000k",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-map_metadata", "-1", "-movflags", "+faststart", mp4], check=True)
-        leg = (v.get("description") or v.get("title") or "").strip(); print(f"Legenda: {leg}\n{mp4.stat().st_size / 1e6:.1f} MB")
+        leg = (v.get("description") or v.get("title") or "").strip()
+        if CFG.get("chamada") and "link da bio" not in leg.lower() and "link na bio" not in leg.lower(): leg = (CFG["chamada"] + " " + leg).strip()
+        print(f"Legenda: {leg}\n{mp4.stat().st_size / 1e6:.1f} MB")
         if Y.TESTE:
             (Y.AQUI / "saida").mkdir(exist_ok=True); (Y.AQUI / "saida/video.mp4").write_bytes(mp4.read_bytes()); return print("TESTE: nada foi postado.")
         b = B.postar(canal, leg, vaga.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), mp4, f"reposte-{hoje}.mp4")
