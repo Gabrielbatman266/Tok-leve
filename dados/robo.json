@@ -35,12 +35,20 @@
      1,
      4,
      19
+    ],
+    [
+     1798576214,
+     1100,
+     188,
+     2,
+     5,
+     30
     ]
    ]
   }
  ],
- "aviso":"Hoje é dia de repostar um vídeo seu que deu certo.",
- "rodou":1798537626,
+ "aviso":"",
+ "rodou":1798576214,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -51,12 +59,13 @@
   "total":30094,
   "renova":1800374788,
   "livre":26163,
-  "dias":22,
+  "dias":21,
   "custo":930,
   "cabem":26,
-  "por_dia":1189,
+  "por_dia":1246,
   "por_mes":32,
-  "quando":1798537626,
+  "quando":1798576214,
   "custo_letra":1.0
- }
+ },
+ "letras_medias":895
 }
