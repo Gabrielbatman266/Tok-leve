@@ -1,9 +1,8 @@
 name: Vídeo do dia
 on:
-  schedule:            # Brasilia: 15:23, 16:53 e 18:23. Os dois ultimos so agem se o anterior falhou. 23:23 so mede.
-    - cron: "23 18,2 * * *"
-    - cron: "53 19 * * *"
-    - cron: "23 21 * * *"
+  schedule:            # Brasilia: 7:43 as 18:43, de hora em hora, e 23:23. O primeiro que ligar agenda para as 19:30; os outros so conferem.
+    - cron: "43 10-21 * * *"
+    - cron: "23 2 * * *"
   workflow_dispatch:
     inputs:
       teste: { description: "Só testar: faz o vídeo, não posta", type: boolean, default: false }

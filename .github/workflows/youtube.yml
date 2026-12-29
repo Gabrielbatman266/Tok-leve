@@ -1,8 +1,8 @@
 name: YouTube do dia
 on:
-  schedule:            # Brasilia: 5:17, 6:17, 7:47 e 9:47. A cota de Shorts do Buffer zera as 5h; so posta uma vez por dia.
-    - cron: "17 8,9 * * *"
-    - cron: "47 10,12 * * *"
+  schedule:            # Brasilia: de hora em hora, das 5:17 as 22:17. O GitHub atrasa ou pula horarios; so posta uma vez por dia.
+    - cron: "17 8-23 * * *"
+    - cron: "17 0,1 * * *"
   workflow_dispatch:
     inputs:
       teste: { description: "Só testar: escolhe e baixa, não posta", type: boolean, default: false }

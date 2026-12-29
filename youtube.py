@@ -155,11 +155,11 @@ def devolver_falhas(org, ch, est):
 
 
 def hora_livre(est, agora):
-    """Daqui a 10 min, ou 24h10 depois do ultimo Short. None se isso cair depois do meio-dia: pula o dia e volta para a madrugada."""
+    """Daqui a 10 min, ou 24h10 depois do ultimo Short. None se isso cair no dia seguinte: pula e volta para a madrugada."""
     q = agora + timedelta(minutes=10)
     ult = max((p.get("quando", 0) for p in est["postados"].values()), default=0)
     q = max(q, datetime.fromtimestamp(ult, BR) + timedelta(hours=24, minutes=10))
-    return q if q <= agora.replace(hour=12, minute=0, second=0, microsecond=0) else None
+    return q if q <= agora.replace(hour=23, minute=40, second=0, microsecond=0) else None
 
 
 def no_canal(nome):
@@ -192,7 +192,7 @@ def main():
             return print("O video de hoje ja foi agendado.")
         vaga = hora_livre(est, agora)
         if not vaga:
-            return print("Sem horario livre hoje de manha. Volta amanha cedo.")
+            return print("Sem horario livre hoje. Volta amanha cedo.")
 
     v, tipo = escolher(lista(), est)
     if not v:
