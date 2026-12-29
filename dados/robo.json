@@ -27,12 +27,20 @@
      1,
      4,
      16
+    ],
+    [
+     1798537626,
+     829,
+     152,
+     1,
+     4,
+     19
     ]
    ]
   }
  ],
  "aviso":"Hoje é dia de repostar um vídeo seu que deu certo.",
- "rodou":1798515930,
+ "rodou":1798537626,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -48,7 +56,7 @@
   "cabem":26,
   "por_dia":1189,
   "por_mes":32,
-  "quando":1798515930,
+  "quando":1798537626,
   "custo_letra":1.0
  }
 }
