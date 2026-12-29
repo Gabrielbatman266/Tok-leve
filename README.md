@@ -19,6 +19,7 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 
 ## Arquivos
 - `motor/roteiros.js`: histórias. `cenas.py`: o que aparece em cada história. `desenho.py`: personagens, cenários e objetos.
+- `classico.py`: visual atual (vila italiana, Pina de vestido mostarda, Jeff de cachos e camisa QI). Fica por cima do `desenho.py`; tirar o `import classico` do `video.py` volta ao anterior.
 - `video.py pasta --so`: folha com uma imagem por cena. `prova.py id`: testa uma história sem gastar voz.
 - `dados/robo.json`: posts, gastos e medidas de cada vídeo.
 

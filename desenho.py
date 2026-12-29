@@ -470,7 +470,7 @@ def objeto(c, nome, x, y, esc=1, t=0):
         c.save(); c.rotate(-.3); rr(c, -170, -44, 340, 88, 12); cor(c, '#ff4f4f'); c.set_line_width(12); c.stroke(); T('CÓPIA', 26, 76, '#ff4f4f'); c.restore()
     elif nome == 'podio':
         for a, h, k in ((-130, 130, '#cfc3f2'), (0, 220, '#ffd93b'), (130, 90, '#ffb7a0')): c.rectangle(a - 62, 190 - h, 124, h); tinta(c, k, L)
-        estrela(c, 0, -90, 62); tinta(c, '#fff4e0', L); T('SÓ TEM 1', 130, 26)
+        estrela(c, 0, -90, 62); tinta(c, '#fff4e0', L); T('SÓ TEM 1', 130, 26, OUT, 104)
     elif nome == 'cadeira':
         rr(c, -110, -200, 220, 200, 36); tinta(c, '#ef5b5b', L); rr(c, -126, -10, 252, 50, 18); tinta(c, '#d94848', L); cor(c, OUT); c.set_line_width(16)
         for a in (-1, 1): c.move_to(a * 96, 40); c.line_to(a * 116, 200); c.stroke()
@@ -541,10 +541,10 @@ def objeto(c, nome, x, y, esc=1, t=0):
         for i in range(12): yy = (t * 1.6 + i * .37) % 1; c.move_to(-230 + i * 42, -260 + yy * 460); c.line_to(-236 + i * 42, -226 + yy * 460); cor(c, '#7fc8ff', .8); c.set_line_width(6); c.stroke()
     elif nome == 'museu':
         for a in (-1, 1): rr(c, a * 150 - 14, -60, 28, 230, 6); tinta(c, '#ffcf4a', 6); el(c, a * 150, -70, 22, 22); tinta(c, '#ffcf4a', 6)
-        c.new_path(); c.move_to(-150, -40); c.curve_to(-60, 60, 60, 60, 150, -40); cor(c, OUT); c.set_line_width(32); c.stroke_preserve(); cor(c, '#e0304a'); c.set_line_width(20); c.stroke(); T('NÃO TOQUE', -120, 60, '#fff4e0')
+        c.new_path(); c.move_to(-150, -40); c.curve_to(-60, 60, 60, 60, 150, -40); cor(c, OUT); c.set_line_width(32); c.stroke_preserve(); cor(c, '#e0304a'); c.set_line_width(20); c.stroke(); T('NÃO TOQUE', -120, 60, '#b3202c')
     elif nome == 'fila':
         for i in range(5): el(c, -190 + i * 95, -30, 34, 38); tinta(c, ['#e8b08c', '#c98f66', '#fde2d2', '#8a5a3a', '#e8b08c'][i], 6); rr(c, -230 + i * 95, 6, 80, 150, 30); tinta(c, ['#6f7f45', '#4fd8b0', '#b58cf0', '#ff8fb3', '#ffd93b'][i], 6)
-        T('FILA', -120, 80, '#fff4e0')
+        T('FILA', -120, 80, '#b3202c')
     elif nome == 'bateria':
         k = max(.08, 1 - t * .25); rr(c, -190, -90, 360, 180, 28); tinta(c, '#fffaf0', L + 3); rr(c, 172, -36, 32, 72, 10); tinta(c, '#fffaf0', L); rr(c, -172, -72, 324 * k, 144, 18); cor(c, '#4fe08a' if k > .5 else '#ff4f4f'); c.fill(); T(f'{int(k * 100)}%', 24, 72)
     elif nome == 'porta':

@@ -4,6 +4,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import cairo, numpy as np
 import desenho as D
+import classico   # visual da vila italiana: troca personagens, cenarios e letreiros
 from cenas import V
 
 FPS = 30; POS = D.POSES
@@ -148,7 +149,7 @@ class Filme:
             if tem_obj and k: D.objeto(c, d['o'], 800, 1130, 1.0 * salto(t / .35), t)
             c.restore(); D.vinheta(c); f.letra(c, t, s, k=SC[k % 5])
         def tela(c, t, dur, m):
-            f.bg(c, d['b'], t, dur); c.set_source_rgba(.08, .03, .16, .45); c.paint(); q = suave(t / .4); T = dict(d['tela'])
+            f.bg(c, d['b'], t, dur); c.set_source_rgba(.12, .06, .04, .34); c.paint(); q = suave(t / .4); T = dict(d['tela'])
             if T['tipo'] == 'conversa': T['msgs'] = [(a, b, .35 + i * max(.45, dur / (len(T['msgs']) + 1.6))) for i, (a, b) in enumerate(T['msgs'])]
             D.celular(c, 540, 1035 + (1 - q) * 1100, 1.0 + .04 * t / max(1, dur), t, T, -.03 + math.sin(t) * .008); f.letra(c, t, s, 250, SC[k % 5])
         def obj(c, t, dur, m):
@@ -157,11 +158,11 @@ class Filme:
     def entra(f, s, ini):
         ks = s[0].split(); at = next((ini(s[1] + i) - ini(s[1]) for i, w in enumerate(ks) if w.startswith('Jeff')), 1.2); f.sfx.append((ini(s[1]) + at, 'brilho'))
         def d(c, t, dur, m):
-            c.save(); f.cam(c, t, 1.0, 1.1, dur, cx=640, cy=1150); f.bg(c, 'rua-noite', t, dur); q = suave((t - at + .35) / .5)
-            if q > 0: D.poli(c, [(600, -50), (900, -50), (1010, 1560), (470, 1560)]); c.set_source_rgba(1, .92, .6, .24 * q); c.fill()
+            c.save(); f.cam(c, t, 1.0, 1.1, dur, cx=640, cy=1150); f.bg(c, 'rua-dia', t, dur); q = suave((t - at + .35) / .5)
+            if q > 0: D.halo(c, 750, 1080, t, q)
             D.ator(c, 'pina', 300, 1530, 1.1, t, e='choque' if q > .4 else 'triste', olha=(1, -.6)); D.ator(c, 'jeff', 750 + (1 - q) * 560, 1530, 1.08, t, e='confiante', pose=D.pose_mix('normal', 'queixo', suave((t - at - .3) * 2.5)), olha=(-.6, .2)); c.restore(); D.vinheta(c, .6)
-            if t > at + .2: D.titulo(c, 'O CARA MAIS', 540, 290, 118, 'amarelo', -.03, salto((t - at - .2) / .28))
-            if t > at + .45: D.titulo(c, 'INTELIGENTE', 540, 440, 122, 'verde', .02, salto((t - at - .45) / .28))
+            if t > at + .2: D.titulo(c, 'JEFF', 540, 300, 150, 'coral', -.03, salto((t - at - .2) / .28))
+            if t > at + .6: D.placa_qi(c, 540, 475, salto((t - at - .6) / .28))
         return d
     def explica(f, j, k, s):
         m1 = re.match(r'Quem (.+?) (assume|esquece|dá|responde) (.+?)[.!]', s)
@@ -204,7 +205,7 @@ class Filme:
             c.save(); f.cam(c, t, 1.0, 1.08, dur, cy=1200); f.bg(c, p['b'], t, dur, k % 2)
             if p.get('fogos'): D.fogos(c, t + k)
             o = p.get('o') and k > 0 and k % 3 != 2; x = 330 if o else 540; q = suave(t * 4) if k == 0 else 1
-            D.ator(c, 'pina', x, 1590 - (abs(math.sin(t * 6.4)) * 22 if p['a'] == 'cima' else 0), 1.42 if not o else 1.22, t, rim='#fff3c0', e=('raiva' if t < .5 else p['e']) if k == 0 else p['e'], pose=D.pose_mix('normal', p['a'] if p['a'] in POS else 'normal', q), extra=p.get('x')) if k % 3 != 2 else D.ator(c, 'pina', 540, 1800, 2.05, t, rim='#fff3c0', e='confiante', pose=POS['cintura'], extra=p.get('x'), olha=(.5 * math.sin(t), 0))
+            D.ator(c, 'pina', x, 1590 - (abs(math.sin(t * 6.4)) * 22 if p['a'] == 'cima' else 0), 1.42 if not o else 1.22, t, rim='#fff3c0', e=('raiva' if t < .5 else p['e']) if k == 0 else p['e'], pose=D.pose_mix('normal', p['a'] if p['a'] in POS else 'normal', q), extra=p.get('x')) if k % 3 != 2 else D.ator(c, 'pina', 540, 1800, 2.05, t, rim='#fff3c0', e='confiante', pose=POS['tchau'] if not p.get('x') else POS['cintura'], extra=p.get('x') or ('sorvete' if k == 2 else 'oculos'), olha=(.5 * math.sin(t), 0))
             if o: D.objeto(c, p['o'], 800, 1130, 1.0 * salto(t / .35), t)
             c.restore(); (p['e'] == 'feliz') and D.confete(c, t + k, 26); D.vinheta(c, .5)
             f.letra(c, t, ('E A PINA TACOU' if 'tacou' in g[0][0] else 'E A PINA FEZ ISSO') if k == 0 else p['t'] if k == 1 else None, k='verde' if k == 0 else 'amarelo')
@@ -212,7 +213,7 @@ class Filme:
     def volta(f, l, k):
         if 'tela' in l:
             def d(c, t, dur, m):
-                f.bg(c, 'quarto-dia', t, dur); c.set_source_rgba(.08, .03, .16, .25); c.paint(); T = dict(l['tela'])
+                f.bg(c, 'quarto-dia', t, dur); c.set_source_rgba(.12, .06, .04, .16); c.paint(); T = dict(l['tela'])
                 if T['tipo'] == 'conversa': T['msgs'] = [(a, b, (.3 + i * max(.5, dur / (len(T['msgs']) + 1.5))) if k == 0 else -1) for i, (a, b) in enumerate(T['msgs'])]
                 D.celular(c, 540, 1035 + (1 - suave(t / .4)) * 1100, 1.02 + .03 * math.sin(t * 34) * max(0, .5 - t), t if k == 0 else 9, T, .02); f.letra(c, t, l['t'], 250, 'coral')
             def e(c, t, dur, m):
@@ -239,7 +240,7 @@ class Filme:
     def final(f, fr):
         at = next((f.w[s[1]]['s'] - f.w[fr[0][1]]['s'] for s in fr if re.match(r'(Taca|Liga)', s[0])), 1); s0 = re.sub(r'[.!]+$', '', fr[0][0]); f.sfx.append((f.w[fr[0][1]]['s'] + at, 'carimbo')); L0 = linhas(s0.upper(), 16); dane = 'Liga' in fr[-1][0]
         def d(c, t, dur, m):
-            b = t > at; u = t - at; c.save(); f.cam(c, u if b else t, 1.1 if b else 1.0, 1.0 if b else 1.05, .4 if b else 2, treme=max(0, 1 - u * 2.4) if b else 0); f.bg(c, 'laje-dia', t, dur, 1)
+            b = t > at; u = t - at; c.save(); f.cam(c, u if b else t, 1.1 if b else 1.0, 1.0 if b else 1.05, .4 if b else 2, treme=max(0, 1 - u * 2.4) if b else 0); (D.raios(c, 'final', '', t * 2) if b else f.bg(c, 'laje-dia', t, dur, 1))
             D.ator(c, 'pina', 310, 1570 - (abs(math.sin(u * 7)) * 24 if b else 0), 1.18, t, e='feliz' if b else 'confiante', pose=POS['cima'] if b else POS['cintura']); D.ator(c, 'jeff', 770, 1570 - (abs(math.sin(u * 7 + 1)) * 18 if b else 0), 1.1, t, e='feliz' if b else 'confiante', pose=POS['cima'] if b else POS['mostra'], fala=m); c.restore()
             if b: D.confete(c, u); D.titulo(c, 'LIGA O DANE-SE' if dane else 'TACA O FODA-SE', 540, 270, 124, 'coral', -.03, salto(u / .25)); u > .3 and not dane and D.fita(c, 'PORRA!', 540, 430, 140, 'amarelo', .03, salto((u - .3) / .25))
             else: [D.titulo(c, l, 540, 270 + i * 150, 112, 'verde', (-.025, .02)[i], salto((t - i * .15) / .28)) for i, l in enumerate(L0)]
@@ -256,19 +257,22 @@ class Filme:
         for a, b, g in f.leg:
             if a <= T < b: break
         else: return
-        tam = 66; D.fonte(c, 'Archivo Black', tam); P = [w['w'].upper() for w in g]; esp = 34; tot = sum(D.larg(c, p) for p in P) + esp * (len(P) - 1)
-        if tot > 960: tam *= 960 / tot; D.fonte(c, 'Archivo Black', tam); esp *= 960 / tot; tot = 960
-        x = 540 - tot / 2; y = 1672
-        for w, p in zip(g, P):
-            l = D.larg(c, p); on = T >= w['s'] - .04; q = salto((T - w['s'] + .04) / .14) if on else 1
-            if on:
-                c.save(); c.translate(x + l / 2, y - tam * .36); c.scale(.8 + .2 * q, .8 + .2 * q); D.rr(c, -l / 2 - 15, -tam * .66, l + 30, tam * 1.32, 14); D.cor(c, 'coral' if ruim.search(p) else 'amarelo'); c.fill(); c.move_to(-l / 2, tam * .36); D.cor(c, '#2a0f1f'); c.show_text(p); c.restore()
-            else: c.move_to(x, y); c.text_path(p); D.cor(c, '#2a0f1f'); c.set_line_width(14); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); D.cor(c, '#fffaf0'); c.fill()
-            x += l + esp
+        tam = 80; D.fonte(c, 'Poppins', tam); P = [w['w'].upper() for w in g]; esp = 26; med = lambda L: sum(D.larg(c, P[i]) for i in L) + esp * (len(L) - 1); I = list(range(len(P))); LN = [I]
+        if med(I) > 900 and len(I) > 1: LN = min(([I[:k], I[k:]] for k in range(1, len(I))), key=lambda z: max(med(z[0]), med(z[1])))
+        mx = max(med(L) for L in LN)
+        if mx > 960: tam *= 960 / mx; D.fonte(c, 'Poppins', tam); esp *= 960 / mx
+        for n, L in enumerate(LN):
+            x = 540 - med(L) / 2; y = 1690 + (n - (len(LN) - 1) / 2) * tam * 1.22
+            for i in L:
+                w, p = g[i], P[i]; l = D.larg(c, p); on = T >= w['s'] - .04; vez = on and (i == len(P) - 1 or T < g[i + 1]['s'] - .04); q = .86 + .14 * salto((T - w['s'] + .04) / .14) if on else 1
+                k = '#a39b8f' if not on else '#e8503f' if ruim.search(p) else '#edb53f' if vez else '#fbf4e6'
+                c.save(); c.translate(x + l / 2, y - tam * .36); c.scale(q, q); D.fonte(c, 'Poppins', tam)
+                for dy, kk, lw in ((7, '#1e1512', 22), (0, '#1e1512', 20)): c.move_to(-l / 2, tam * .36 + dy); c.text_path(p); D.cor(c, kk); c.set_line_width(lw); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+                c.move_to(-l / 2, tam * .36); D.cor(c, k); c.show_text(p); c.restore(); D.fonte(c, 'Poppins', tam); x += l + esp
 
     def quadro(f, i, sf=None):
         sf = sf or cairo.ImageSurface(cairo.FORMAT_RGB24, D.W, D.H); c = cairo.Context(sf); T = i / FPS
-        k = next((k for k, z in enumerate(f.cenas) if z[0] <= T < z[1]), len(f.cenas) - 1); a, b, fn = f.cenas[k]; m = float(f.amp[min(i, len(f.amp) - 1)]); fn(c, T - a, b - a, m if m > .22 else 0)
+        k = next((k for k, z in enumerate(f.cenas) if z[0] <= T < z[1]), len(f.cenas) - 1); a, b, fn = f.cenas[k]; m = float(f.amp[min(i, len(f.amp) - 1)]); fn(c, T - a, b - a, m if m > .22 else 0); D.papel(c, T)
         u = T - a
         if k and u < .1: c.identity_matrix(); c.set_source_rgba(1, .97, .9, .5 * (1 - u / .1)); c.paint()
         c.identity_matrix(); f.legenda(c, T); sf.flush(); return sf
