@@ -75,6 +75,8 @@ def escolher(videos, est):
     videos = [v for v in videos if not perto(v, [p for p in pina if p["posts"].get("youtube")])]
     rp = AQUI / "dados/repost.json"; rp = json.loads(rp.read_text(encoding="utf-8"))["feitos"] if rp.exists() else []
     videos = [v for v in videos if not perto(v, rp)]  # a copia repostada nao vai duas vezes para o YouTube
+    st = AQUI / "dados/studio.json"  # videos que vao agendados pelo YouTube Studio
+    feitos.update({x["id"]: 1 for x in json.loads(st.read_text(encoding="utf-8"))} if st.exists() else {})
     pode = [v for v in videos if v["id"] not in feitos and v["id"] not in CFG["pular"]
             and est["falhas"].get(v["id"], 0) < 2
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180
