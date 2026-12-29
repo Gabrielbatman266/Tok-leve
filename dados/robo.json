@@ -43,28 +43,36 @@
      2,
      5,
      30
+    ],
+    [
+     1798584666,
+     1144,
+     193,
+     2,
+     5,
+     30
     ]
    ]
   }
  ],
- "aviso":"",
- "rodou":1798576214,
+ "aviso":"Hoje é dia de repostar um vídeo seu que deu certo.",
+ "rodou":1798584666,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
  },
  "eleven":{
   "plano":"starter",
-  "usado":3931,
+  "usado":4480,
   "total":30094,
   "renova":1800374788,
-  "livre":26163,
+  "livre":25614,
   "dias":21,
-  "custo":930,
-  "cabem":26,
-  "por_dia":1246,
-  "por_mes":32,
-  "quando":1798576214,
+  "custo":895,
+  "cabem":27,
+  "por_dia":1220,
+  "por_mes":33,
+  "quando":1798584666,
   "custo_letra":1.0
  },
  "letras_medias":895
