@@ -183,6 +183,8 @@ def main():
     org = ch = vaga = None
     if not CFG["ligado"] or not CFG["postar_youtube"]:
         return print("YouTube desligado.")
+    if not TESTE and hoje < CFG.get("youtube_robo_desde", ""):
+        return print("O YouTube esta agendado pelo Metricool ate a vespera de", CFG["youtube_robo_desde"])
     if not TESTE:
         if not CHAVE:
             return print("Sem BUFFER_API_KEY.")

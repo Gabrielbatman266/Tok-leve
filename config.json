@@ -7,6 +7,7 @@
   "repost_min_views": 5000,
   "repost_min_dias": 30,
   "postar_youtube": true,
+  "youtube_robo_desde": "2027-01-11",
   "youtube_modo": "alternar",
   "youtube_so_sucessos_ate": "2027-01-11",
   "voz": "CstacWqMhJQlnfLPxRG4",
