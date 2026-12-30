@@ -51,12 +51,39 @@
      2,
      5,
      30
+    ],
+    [
+     1798623602,
+     1228,
+     208,
+     2,
+     7,
+     33
     ]
    ]
+  },
+  {
+   "dia":"2026-12-30",
+   "h":"virada",
+   "nome":"Virada do ano",
+   "texto":"Para de levar esse homem pro ano novo, porra! Dez, nove, oito. Todo mundo gritando e a Pina com sete uvas na boca pedindo a mesma coisa do ano passado: que o Luca volte. Até que ela foi falar com o Jeff, o cara mais inteligente do mundo. Pina, você tá entrando no ano novo com a mala do ano velho. Quem pede de novo assume que ainda não tem. E a realidade só obedece. Larga essa mala na praia. Você já chegou, caralho. Então taca o foda-se, caralho! Ele não mandou feliz ano novo? Foda-se! Passou com outra? Foda-se! A lista antiga falhou? Foda-se! E a Pina tacou. Cuspiu as uvas, abraçou as amigas e gritou zero mais alto que todo mundo. Meia-noite e quatro: Luca. Queria estar aí. Ela viu no dia dois. Eu falei. O de fora corre atrás do de dentro. Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio. Larga essa mala no ano velho. Taca o foda-se, porra!",
+   "letras":895,
+   "gasto":0,
+   "modelo":"eleven_v3",
+   "dur":64,
+   "prev":[
+    634,
+    3760
+   ],
+   "chance":0.136,
+   "quando":1798669800,
+   "posts":{
+    "tiktok":"6b34d1ba131484acae6ebce3"
+   }
   }
  ],
- "aviso":"Hoje é dia de repostar um vídeo seu que deu certo.",
- "rodou":1798584666,
+ "aviso":"",
+ "rodou":1798623602,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -72,7 +99,7 @@
   "cabem":27,
   "por_dia":1220,
   "por_mes":33,
-  "quando":1798584666,
+  "quando":1798623602,
   "custo_letra":1.0
  },
  "letras_medias":895
