@@ -59,6 +59,14 @@
      2,
      7,
      33
+    ],
+    [
+     1798653626,
+     1402,
+     241,
+     3,
+     8,
+     37
     ]
    ]
   },
@@ -82,8 +90,8 @@
    }
   }
  ],
- "aviso":"",
- "rodou":1798623602,
+ "aviso":"O vídeo de hoje já foi feito.",
+ "rodou":1798653626,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -94,12 +102,12 @@
   "total":30094,
   "renova":1800374788,
   "livre":25614,
-  "dias":21,
+  "dias":20,
   "custo":895,
   "cabem":27,
-  "por_dia":1220,
+  "por_dia":1281,
   "por_mes":33,
-  "quando":1798623602,
+  "quando":1798653626,
   "custo_letra":1.0
  },
  "letras_medias":895
