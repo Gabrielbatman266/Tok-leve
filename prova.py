@@ -2,12 +2,9 @@
 import json, subprocess, sys, wave
 from pathlib import Path
 import cairo, numpy as np
-import video, cenas
+import video, historias
 P = Path('/tmp/prova'); P.mkdir(exist_ok=True)
-js = r"""global.window=globalThis;require('./motor/motor.js');require('./motor/roteiros_jeff.js');require('./motor/roteiros.js');
-const V=require('./dados/videos.json'),MD=Motor.modelo(V,1798484000),out={};for(let s=1;s<160;s++)for(const z of Roteiros.gerar(Motor,MD,{t:1798484000,semente:s*77,fmt:'pina',cta:['cartas','consultoria','nao'][s%3],limpo:s%7==0,n:30})){const k=z.h+z.idx.d+z.idx.j+z.idx.l;if(!out[k])out[k]=z}
-require('fs').writeFileSync('/tmp/prova/t.json',JSON.stringify(out))"""
-(P / 't.json').exists() or subprocess.run(['node', '-e', js], check=True); T = json.loads((P / 't.json').read_text()); so = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+T = {h: historias.roteiro(h) for h in historias.H}; so = sys.argv[1].split(',') if len(sys.argv) > 1 else None
 n = 0; longas = []
 for k, z in T.items():
     if so and k not in so: continue
@@ -22,4 +19,4 @@ for k, z in T.items():
         for q in ((.05, .5, .95) if so else (.6,)): F.quadro(int((a + (b - a) * q) * 30), sf)
     n += 1
     if so: sys.argv = ['x', str(D), '--so']; subprocess.run([sys.executable, 'video.py', str(D), '--so'], check=True)
-print(n, 'variacoes ok de', len(T), '| historias', len({k[:-3] for k in T}), '| cenas longas', len(longas), longas[:8])
+print(n, 'variacoes ok de', len(T), '| historias', len(T), '| cenas longas', len(longas), longas[:8])

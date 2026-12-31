@@ -7,6 +7,7 @@ on:
     inputs:
       teste: { description: "Só testar: faz o vídeo, não posta", type: boolean, default: false }
       testar_repost: { description: "Só testar o reposte: baixa, não posta", type: boolean, default: false }
+      refazer: { description: "Trocar o vídeo da Pina de hoje por um novo", type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: pina, cancel-in-progress: false }
 jobs:
@@ -32,6 +33,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TESTE: ${{ inputs.teste }}
+          REFAZER: ${{ inputs.refazer }}
       - name: Repostar um sucesso no TikTok
         if: ${{ !inputs.teste }}
         run: python repost.py

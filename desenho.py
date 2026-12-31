@@ -549,6 +549,54 @@ def objeto(c, nome, x, y, esc=1, t=0):
         k = max(.08, 1 - t * .25); rr(c, -190, -90, 360, 180, 28); tinta(c, '#fffaf0', L + 3); rr(c, 172, -36, 32, 72, 10); tinta(c, '#fffaf0', L); rr(c, -172, -72, 324 * k, 144, 18); cor(c, '#4fe08a' if k > .5 else '#ff4f4f'); c.fill(); T(f'{int(k * 100)}%', 24, 72)
     elif nome == 'porta':
         rr(c, -130, -220, 260, 430, 10); tinta(c, '#a8623a', L); [(rr(c, -96, yy, 192, 150, 8), tinta(c, '#8a4a28', 5)) for yy in (-190, 10)]; el(c, 96, 0, 15, 15); tinta(c, '#ffcf4a', 5)
+    elif nome == 'pedestal':
+        rr(c, -150, 160, 300, 50, 8); tinta(c, '#d9cdb4', L); c.rectangle(-92, -10, 184, 172); tinta(c, '#f3ead6', L); [(c.rectangle(a * 46 - 9, 4, 18, 144), cor(c, '#cfc0a2'), c.fill()) for a in (-1, 0, 1)]; rr(c, -124, -50, 248, 46, 8); tinta(c, '#d9cdb4', L)
+        for i in range(10): a = i * TAU / 10 + t * .5; c.move_to(math.cos(a) * 118, -150 + math.sin(a) * 118); c.line_to(math.cos(a) * 158, -150 + math.sin(a) * 158); cor(c, '#e8b03c'); c.set_line_width(9); c.stroke()
+        c.save(); c.translate(0, -50); c.scale(.4, .4); FIG['luca'][0](c, t, 'confiante', POSES['cintura']); c.restore()
+    elif nome == 'sol':
+        c.save(); c.rotate(t * .35)
+        for i in range(12): c.save(); c.rotate(i * TAU / 12); poli(c, [(-26, -140), (26, -140), (0, -212)]); tinta(c, '#e8963c' if i % 2 else '#f0c04a', 5); c.restore()
+        c.restore(); el(c, 0, 0, 122, 122); tinta(c, '#f0c04a', L); T('VOCÊ', 18, 54, OUT, 200); a = t * 1.5; el(c, math.cos(a) * 205, math.sin(a) * 70, 34, 34); tinta(c, '#6f8fb8', 5); texto(c, 'LUCA', math.cos(a) * 205, math.sin(a) * 70 + 7, 'Archivo Black', 19, '#ffffff', 58)
+    elif nome == 'corda':
+        w = math.sin(t * 9) * 10; c.move_to(-230, 10); c.curve_to(-120, 10 + w, -70, -w, -20, w * .4); c.move_to(20, w * .4); c.curve_to(70, -w, 120, 10 + w, 230, 10); cor(c, OUT); c.set_line_width(40); c.stroke_preserve(); cor(c, '#d6a566'); c.set_line_width(26); c.stroke()
+        for i in range(-9, 10): x0 = i * 23; c.move_to(x0 - 6, -9); c.line_to(x0 + 8, 13); cor(c, '#96683a'); c.set_line_width(5); c.stroke()
+        el(c, 0, 2, 50, 46); tinta(c, '#d6a566', L); c.move_to(-28, -12); c.curve_to(0, 22, 14, 22, 32, -4); cor(c, '#96683a'); c.set_line_width(8); c.stroke(); T('SOLTA', -90, 84, '#c0392f')
+    elif nome == 'oculos':
+        for a in (-1, 1): el(c, a * 112, 0, 98, 88); tinta(c, '#9b958c' if a < 0 else '#bfe0ea', L + 5)
+        c.move_to(-18, -14); c.curve_to(-8, -34, 8, -34, 18, -14); cor(c, OUT); c.set_line_width(14); c.stroke()
+        for x0, y0, q in ((-150, -26, 20), (-96, 20, 26), (-124, 44, 12), (-70, -30, 13)): el(c, x0, y0, q, q * .8); cor(c, '#5f574c', .75); c.fill()
+        c.move_to(74, 30); c.line_to(128, -40); c.move_to(112, 40); c.line_to(148, -8); cor(c, '#ffffff', .9); c.set_line_width(12); c.stroke()
+    elif nome == 'mochila':
+        rr(c, -140, -150, 280, 330, 70); tinta(c, '#b8433a', L); rr(c, -104, 20, 208, 130, 26); tinta(c, '#d8604f', 6); c.new_path(); c.arc(0, -150, 46, TAU / 2, 0); cor(c, OUT); c.set_line_width(16); c.stroke()
+        for x0, y0, q, s in ((-92, -176, 60, 'LUCA'), (40, -204, 66, 'BOLETO'), (128, -120, 56, 'TIA'), (-24, -96, 58, 'CHEFE')): el(c, x0, y0, q * 1.15, q * .82); tinta(c, '#a39c90', 6); texto(c, s, x0, y0 + 9, 'Archivo Black', 27, OUT, q * 1.9)
+        T('TUDO', 104, 56, '#fff4e0', 180)
+    elif nome == 'etiqueta':
+        c.save(); c.rotate(-.16 + math.sin(t * 2) * .05); poli(c, [(-210, 0), (-120, -120), (210, -120), (210, 120), (-120, 120)]); tinta(c, '#f0c04a', L); el(c, -130, 0, 20, 20); tinta(c, '#fff4e0', 6); texto(c, 'PINA', 50, -44, 'Archivo Black', 52, OUT); texto(c, 'R$ 0,99', 50, 28, 'Archivo Black', 66, '#c0392f', 270); texto(c, 'PROMOÇÃO', 50, 84, 'Archivo Black', 34, OUT, 250); c.restore()
+    elif nome == 'montanha':
+        poli(c, [(-236, 190), (-20, -200), (90, -40), (130, -90), (240, 190)]); tinta(c, '#7f9a86', L); poli(c, [(-64, -122), (-20, -200), (30, -128), (6, -104), (-20, -126), (-42, -100)]); tinta(c, '#fff8ea', 5); c.move_to(-20, -200); c.line_to(-20, -262); cor(c, OUT); c.set_line_width(8); c.stroke(); poli(c, [(-20, -262), (44, -242), (-20, -222)]); tinta(c, '#c0392f', 5)
+        el(c, 176, 158, 10 + 2 * math.sin(t * 6), 10); cor(c, '#c0392f'); c.fill(); texto(c, 'O PROBLEMA', 74, 128, 'Archivo Black', 25, OUT, 190)
+    elif nome == 'radio':
+        c.move_to(110, -110); c.line_to(176, -226); cor(c, OUT); c.set_line_width(11); c.stroke(); rr(c, -210, -112, 420, 270, 34); tinta(c, '#b8433a', L); el(c, -106, 30, 78, 78); tinta(c, '#3a2b28', 6); [(el(c, -106, 30, q, q), cor(c, '#8f7f72'), c.set_line_width(5), c.stroke()) for q in (22, 44, 62)]
+        rr(c, 0, -76, 180, 76, 10); tinta(c, '#f4e6c4', 5); texto(c, 'LUCA FM', 90, -28, 'Archivo Black', 34, '#c0392f', 164); [(el(c, 44 + i * 92, 78, 32, 32), tinta(c, '#f0c04a', 6)) for i in (0, 1)]
+        for i in (0, 1): q = (t * .9 + i * .5) % 1; c.new_sub_path(); c.arc(-106, 30, 90 + q * 90, 2.5, 3.8); cor(c, OUT, 1 - q); c.set_line_width(9); c.stroke()
+    elif nome == 'broto':
+        el(c, 0, 120, 210, 62); tinta(c, '#7a5136', L); el(c, 0, 112, 120, 30); cor(c, '#4d3020'); c.fill(); h = 70 + 12 * math.sin(t * 3); c.move_to(0, 112); c.curve_to(-8, 70, 8, 40, 0, 112 - h - 40); cor(c, OUT); c.set_line_width(20); c.stroke_preserve(); cor(c, '#6f9a4a'); c.set_line_width(11); c.stroke()
+        for a in (-1, 1): c.save(); c.translate(0, 72 - h); c.rotate(a * .6); el(c, a * 46, 0, 46, 22); tinta(c, '#7fb055', 6); c.restore()
+        c.save(); c.translate(150, 10); c.rotate(.35 + .25 * math.sin(t * 6)); c.rectangle(-9, -190, 18, 160); tinta(c, '#b9824a', 5); poli(c, [(-38, -34), (38, -34), (30, 40), (0, 72), (-30, 40)]); tinta(c, '#aab0b5', 6); c.restore()
+    elif nome == 'flores':
+        for i, (x0, h, k) in enumerate(((-150, 210, '#c0392f'), (-76, 290, '#f0c04a'), (0, 240, '#e58a96'), (78, 310, '#c0392f'), (152, 220, '#f0c04a'))):
+            b = math.sin(t * 1.8 + i) * 9; c.move_to(x0, 190); c.curve_to(x0, 100, x0 + b, 60, x0 + b, 190 - h); cor(c, OUT); c.set_line_width(17); c.stroke_preserve(); cor(c, '#6f9a4a'); c.set_line_width(9); c.stroke()
+            for j in range(6): a = j * TAU / 6; el(c, x0 + b + math.cos(a) * 30, 190 - h + math.sin(a) * 30, 23, 23); tinta(c, k, 5)
+            el(c, x0 + b, 190 - h, 21, 21); tinta(c, '#fff4e0', 5)
+    elif nome == 'coroa':
+        poli(c, [(-170, 110), (-196, -96), (-92, 4), (0, -160), (92, 4), (196, -96), (170, 110)]); tinta(c, '#f0c04a', L); rr(c, -176, 92, 352, 62, 14); tinta(c, '#d99a2b', L)
+        for x0, y0, k in ((-196, -108, '#c0392f'), (0, -174, '#c0392f'), (196, -108, '#c0392f')): el(c, x0, y0, 23, 23); tinta(c, k, 6)
+        for i, k in enumerate(('#6f8fb8', '#c0392f', '#6f8fb8')): el(c, -96 + i * 96, 122, 19, 19); tinta(c, k, 5)
+    elif nome == 'lupa':
+        c.save(); c.translate(math.sin(t * 2) * 16, 0); c.save(); c.translate(82, 86); c.rotate(-.78); rr(c, -21, 0, 42, 172, 18); tinta(c, '#8a4a28', L); c.restore(); el(c, -20, -30, 142, 142); tinta(c, '#f0c04a', L); el(c, -20, -30, 114, 114); tinta(c, '#dcecf0', 6); texto(c, 'tá', -20, 8, 'Archivo Black', 112, '#c0392f', 190); c.restore()
+    elif nome == 'curriculo':
+        rr(c, -165, -215, 330, 430, 12); tinta(c, '#fffaf0', L); T('CURRÍCULO', -150, 44, '#c0392f', 290); el(c, -92, -72, 46, 46); tinta(c, '#e8b08c', 5); texto(c, 'PINA', 50, -84, 'Archivo Black', 38, OUT); texto(c, 'VAGA: AMOR DO LUCA', 56, -44, 'Archivo Black', 19, OUT, 180)
+        for i, s in enumerate(('* escuto muito', '* cozinho bem', '* juro que sou legal')): texto(c, s, 0, 34 + i * 58, 'Archivo Black', 28, '#5a4a4a', 280)
     elif nome == 'gps':
         el(c, 0, 176, 90, 22); cor(c, '#000000', .25); c.fill(); c.new_path(); c.move_to(0, 170); c.curve_to(-60, 60, -140, 10, -140, -70); c.arc(0, -70, 140, TAU / 2, 0); c.curve_to(140, 10, 60, 60, 0, 170); c.close_path(); tinta(c, '#ff4f6d', L); el(c, 0, -70, 58, 58); tinta(c, '#fffaf0', L)
     c.restore()

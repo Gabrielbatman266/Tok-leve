@@ -7,7 +7,7 @@ import analise, buffer as B, voz
 
 BR = timezone(timedelta(hours=-3)); AQ = Path(__file__).parent; DD = AQ / 'dados'
 SEC = 'MS4wLjABAAAAVJSrmXH29nZ7SfN_6eF8pfFmU8bSvFFUeAIMs2nkdy41FMJnw0mMDp23pjKiUoQz'
-CFG = json.loads((AQ / 'config.json').read_text()); TESTE = os.environ.get('TESTE', '').lower() in ('1', 'true')
+CFG = json.loads((AQ / 'config.json').read_text()); TESTE = os.environ.get('TESTE', '').lower() in ('1', 'true'); REFAZER = os.environ.get('REFAZER', '').lower() in ('1', 'true')
 ler = lambda n, p: json.loads((DD / n).read_text()) if (DD / n).exists() else p
 def gravar(n, o): (DD / n).write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':'), indent=None if n != 'robo.json' else 1))
 sem_acento = lambda s: s.replace('foda-se', 'f*da-se').replace('Foda-se', 'F*da-se')
@@ -36,10 +36,19 @@ def creditos(R, agora):
 
 
 def escolher(R, base, agora, max_letras):
-    ped = dict(videos=base, t=agora + 3600, semente=agora // 3600, usados=[v['texto'] for v in R['videos']][-60:], recentes=[v['h'] for v in R['videos']][-18:], aprendido=analise.notas_temas(R, agora), cta=CFG['convite'], limpo=CFG['sem_palavrao'], longo=False, max_letras=max_letras)
-    f = AQ / 'pedido.tmp'; f.write_text(json.dumps(ped)); L = json.loads(subprocess.run(['node', str(AQ / 'motor/gerar.js'), str(f)], capture_output=True, text=True, check=True).stdout); f.unlink()
-    if not L: sys.exit('Nenhum roteiro coube no limite de letras.')
-    return L[0]
+    """pega a historia inteira que ainda nao saiu com a maior nota: views do sucesso que serviu de molde + resultado dos videos novos"""
+    import historias
+    saiu = [v['h'] for v in R['videos']]; notas = analise.notas_moldes(R, agora); ult = R['videos'][-1].get('mae') if R['videos'] else None
+    Z = [dict(historias.roteiro(h, CFG['convite'] != 'nao'), d=0) for h in historias.H]
+    for z in Z: z['d'] = round(len(z['x']) / 13.2)
+    f = AQ / 'pedido.tmp'; f.write_text(json.dumps(dict(videos=base, t=agora + 3600, prontos=[dict(h=z['h'], x=z['x'], d=z['d']) for z in Z])))
+    P = {q['h']: q for q in json.loads(subprocess.run(['node', str(AQ / 'motor/gerar.js'), str(f)], capture_output=True, text=True, check=True).stdout)}; f.unlink()
+    novas = [z for z in Z if z['h'] not in saiu]
+    if len(novas) < 6: print(f'::warning::So restam {len(novas)} historias novas. Hora de escrever mais.')
+    pool = novas or sorted(Z, key=lambda z: max(i for i, h in enumerate(saiu) if h == z['h']))[:5]   # acabou o banco: volta para as mais antigas
+    pool = [z for z in pool if len(z['x']) <= max_letras] or [min(pool, key=lambda z: len(z['x']))]
+    for z in pool: z.update(baixo=P[z['h']]['baixo'], alto=P[z['h']]['alto'], ch=P[z['h']]['ch'], nota=round(notas[z['h']] + .1 * P[z['h']]['c'] - (.4 if z['mae'] == ult else 0), 3))
+    return max(pool, key=lambda z: z['nota'])
 
 
 def main():
@@ -61,7 +70,7 @@ def main():
                         if p.get('posts', {}).get(s) in E: p.setdefault('falhou', {})[s] = E[p['posts'][s]] or 'erro'; print(f'::warning::{p["nome"]} falhou no {s}: {E[p["posts"][s]]}')
         if tem_voz: creditos(R, agora)
         if not CFG['ligado']: para('Robô pausado.')
-        if any(v['dia'] == hoje for v in R['videos']): para('O vídeo de hoje já foi feito.')
+        if any(v['dia'] == hoje for v in R['videos']) and not REFAZER: para('O vídeo de hoje já foi feito.')
         if not tem_voz and not (pend / 'voz.mp3').exists(): para('Falta o segredo ELEVENLABS_API_KEY.', True)
         if not tem_b: para('Falta o segredo BUFFER_API_KEY.', True)
         if 'tiktok' not in canais: para('Conecte o TikTok no Buffer.', True)
@@ -76,8 +85,8 @@ def main():
         if not tem_voz: para('Falta o segredo ELEVENLABS_API_KEY.', True)
         s, o = creditos(R, agora); mod = CFG['modelo']; mx = CFG['max_letras']; livre = o['livre'] - CFG['reserva_creditos']; cl = R.get('custo_letra', 1.0)
         # se o mes nao fecha com um video por dia, encurta o roteiro; se ainda nao fecha, usa a voz economica
-        if livre * .97 / o['dias'] < cl * R.get('letras_medias', 930): mx = max(860, min(mx, int(livre * .97 / o['dias'] / cl)))
-        if livre * .97 / o['dias'] < cl * 860: mod = CFG['modelo_economico']; print('Creditos apertados: usando a voz economica.')
+        if livre * .97 / o['dias'] < cl * R.get('letras_medias', 930): mx = max(1010, min(mx, int(livre * .97 / o['dias'] / cl)))
+        if livre * .97 / o['dias'] < cl * 1010: mod = CFG['modelo_economico']; print('Creditos apertados: usando a voz economica.')
         z = escolher(R, base, agora, mx); f = cl * (.5 if 'flash' in mod or 'turbo' in mod else 1)
         if livre < len(z['x']) * f + 20: para(f'Sem créditos no ElevenLabs para hoje (sobram {o["livre"]}). Renova em {o["dias"]} dias.')
         (pasta / 'roteiro.json').write_text(json.dumps(z, ensure_ascii=False)); print(f'Roteiro: {z["n"]} ({len(z["x"])} letras, {mod})\n{z["x"]}')
@@ -93,9 +102,11 @@ def main():
     mp4 = video.render(pasta, os.cpu_count() or 2); dur = round(voz.duracao(pasta) + .7); print(f'Video pronto: {dur} s, {mp4.stat().st_size / 1e6:.1f} MB')
     if TESTE: return print('TESTE: nada foi postado.')
     quando = vaga.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'); nome = f'pina-{hoje}.mp4'
-    p = dict(dia=hoje, h=z['h'], nome=z['n'], texto=z['x'], letras=len(z['x']), gasto=z.get('gasto', 0), modelo=z.get('mod', ''), dur=dur, prev=[round(z['baixo']), round(z['alto'])], chance=round(z['ch'], 3), quando=int(vaga.timestamp()), posts={})
+    for v in [v for v in R['videos'] if v['dia'] == hoje and REFAZER]:     # o novo ja esta pronto: so agora tira o antigo da fila
+        B.apagar(v['posts']['tiktok']); R['videos'].remove(v); R.setdefault('trocados', []).append(dict(dia=hoje, nome=v['nome'], gasto=v['gasto'])); print('Tirei da fila:', v['nome'])
+    p = dict(dia=hoje, h=z['h'], mae=z['mae'], tema=z['tema'], nome=z['n'], texto=z['x'], letras=len(z['x']), gasto=z.get('gasto', 0), modelo=z.get('mod', ''), dur=dur, prev=[round(z['baixo']), round(z['alto'])], chance=round(z['ch'], 3), quando=int(vaga.timestamp()), posts={})
     p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. ' + (CFG.get('chamada', '') + ' ' if CFG.get('chamada') else '') + CFG['hashtags'], quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
-    analise.painel(R, reps, dict(dia=hoje, tipo='pina', nome=z['n'], motivo=f'História que ainda não saiu, com a maior nota entre as que restam. Previsão: {p["prev"][0]} a {p["prev"][1]} views.'))
+    analise.painel(R, reps, dict(dia=hoje, tipo='pina', nome=z['n'], motivo=f'Molde do sucesso de {next((v["v"] for v in base if v["id"] == z["mae"]), 0)} views, a maior nota entre as histórias que ainda não saíram.'))
     # o YouTube sai de manha cedo, pelo youtube.py: a cota do Buffer zera as 5h
     if tem_voz: creditos(R, agora)
     gravar('robo.json', R)

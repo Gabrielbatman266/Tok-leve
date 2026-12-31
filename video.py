@@ -4,6 +4,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import cairo, numpy as np
 import desenho as D
+import historias  # acrescenta as cenas das historias inteiras em V
 import classico   # visual da vila italiana: troca personagens, cenarios e letreiros
 from cenas import V
 
@@ -99,7 +100,7 @@ class Filme:
                         m = k + 1
                         if m < len(resto) and re.match(r'(Tira|Faz)', resto[m][0]): m += 1
                         plano.append((a, f.convite())); k = m
-                    elif re.match(r'(O de fora|Não é)', s): plano.append((a, f.virada([resto[k]], 1))); k += 1
+                    elif re.match(r'(O de fora|Não é)', s) or any(z[0].startswith('Quer') for z in resto[k + 1:]) or (k and resto[k - 1][0].startswith('Eu falei')): plano.append((a, f.virada([resto[k]], 1))); k += 1
                     else: plano.append((a, f.final(resto[k:]))); k = len(resto)
         plano.sort(key=lambda z: z[0]); plano[0] = (0, plano[0][1])
         for k, (a, fn) in enumerate(plano):
@@ -208,7 +209,7 @@ class Filme:
             D.ator(c, 'pina', x, 1590 - (abs(math.sin(t * 6.4)) * 22 if p['a'] == 'cima' else 0), 1.42 if not o else 1.22, t, rim='#fff3c0', e=('raiva' if t < .5 else p['e']) if k == 0 else p['e'], pose=D.pose_mix('normal', p['a'] if p['a'] in POS else 'normal', q), extra=p.get('x')) if k % 3 != 2 else D.ator(c, 'pina', 540, 1800, 2.05, t, rim='#fff3c0', e='confiante', pose=POS['tchau'] if not p.get('x') else POS['cintura'], extra=p.get('x') or ('sorvete' if k == 2 else 'oculos'), olha=(.5 * math.sin(t), 0))
             if o: D.objeto(c, p['o'], 800, 1130, 1.0 * salto(t / .35), t)
             c.restore(); (p['e'] == 'feliz') and D.confete(c, t + k, 26); D.vinheta(c, .5)
-            f.letra(c, t, ('E A PINA TACOU' if 'tacou' in g[0][0] else 'E A PINA FEZ ISSO') if k == 0 else p['t'] if k == 1 else None, k='verde' if k == 0 else 'amarelo')
+            f.letra(c, t, ('E A PINA TACOU' if 'tacou' in g[0][0] else 'E A PINA FEZ ISSO') if k == 0 else (p['t'] if isinstance(p['t'], str) and k == 1 else p['t'][k - 1] if isinstance(p['t'], list) and k <= len(p['t']) else None), k='verde' if k == 0 else 'amarelo')
         return d
     def volta(f, l, k):
         if 'tela' in l:

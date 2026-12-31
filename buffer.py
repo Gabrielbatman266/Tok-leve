@@ -43,6 +43,11 @@ def postar(canal, texto, quando, mp4, nome, meta=None):
     return r['post']['id']
 
 
+def apagar(pid):
+    r = gql('mutation($i:DeletePostInput!){deletePost(input:$i){...on DeletePostSuccess{id}...on VoidMutationError{message}}}', {'i': {'id': pid}})['deletePost']
+    if not r.get('id'): raise RuntimeError('O Buffer nao apagou o post: ' + str(r.get('message')))
+
+
 def erros(canal):
     org, ch, _ = canal
     r = gql('query($i:PostsInput!){posts(first:20,input:$i){edges{node{id error{message}}}}}', {'i': {'organizationId': org, 'filter': {'channelIds': [ch], 'status': ['error']}}})
