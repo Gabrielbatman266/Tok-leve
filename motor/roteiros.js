@@ -201,10 +201,10 @@ function fim(h,b,a,o,fmt){
 function gerar(M,MD,o){
   const r=sorte(o.semente),a=aprender(M,MD.L),d=new Date(o.t*1000),m=d.getMonth()+1,dia=d.getDate(),us=(o.usados||[]).map(x=>M.toks(M.norm(x)));
   const val=h=>!h.temp||(m==h.temp[0]&&dia>=h.temp[1])||(m==h.temp[2]&&dia<=h.temp[3]);
-  const JF=G.JEFFS||[],fm=o.fmt||'';let hs=[...(fm=='jeff'?[]:H),...(fm=='pina'?[]:JF)].filter(h=>val(h)&&(!o.tema||h.t==o.tema));const R=[];
+  const JF=G.JEFFS||[],fm=o.fmt||'',rec=o.recentes||[];let hs=[...(fm=='jeff'?[]:H),...(fm=='pina'?[]:JF)].filter(h=>val(h)&&(!o.tema||h.t==o.tema));const ineditas=hs.filter(h=>!rec.includes(h.id));if(ineditas.length)hs=ineditas;const R=[];
   for(const h of hs){let best=null;for(let k=0;k<8;k++){const z=(h.e?jeff:um)(h,a,o,r),t=M.toks(M.norm(z.x));if(us.some(q=>M.parecido(q,t)>.72))continue;
      const p=M.prever(MD,{t:o.t,d:z.d,x:z.x});if(!best||p.c>best.pt)best={...z,pt:p.c,baixo:p.baixo,alto:p.alto,ch:p.chance(5000)}}
-   if(best){best.nota=best.pt+(h.temp?.25:0)+(h.e?.35*Math.log10(a.jeff[h.id]||1):0)-(o.recentes||[]).filter(i=>i==h.id).length*.12+r()*.04;R.push(best)}}
+   if(best){best.nota=best.pt+(h.temp?.1:0)+((o.aprendido||{})[h.id]||0)+(h.e?.35*Math.log10(a.jeff[h.id]||1):0)-(o.recentes||[]).filter(i=>i==h.id).length*.12+r()*.04;R.push(best)}}
   R.sort((x,y)=>y.nota-x.nota);const n=o.n||5;if(fm)return R.slice(0,n);
   const P=R.filter(z=>z.fmt=='Pina'),J=R.filter(z=>z.fmt!='Pina'),j=Math.min(J.length,Math.max(2,n-P.length));return [...P.slice(0,n-j),...J.slice(0,j)].sort((x,y)=>y.nota-x.nota)}
 function pedido(M,MD,fm){const a=aprender(M,MD.L),li=L=>L.map(v=>`- ${v.v} views, ${v.d} s: ${v.x}${v.fim?' […] '+v.fim:''}`).join('\n');

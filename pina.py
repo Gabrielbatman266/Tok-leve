@@ -3,7 +3,7 @@ Variaveis: ELEVENLABS_API_KEY, BUFFER_API_KEY. TESTE=1 faz o video sem postar (e
 import json, os, shutil, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import buffer as B, voz
+import analise, buffer as B, voz
 
 BR = timezone(timedelta(hours=-3)); AQ = Path(__file__).parent; DD = AQ / 'dados'
 SEC = 'MS4wLjABAAAAVJSrmXH29nZ7SfN_6eF8pfFmU8bSvFFUeAIMs2nkdy41FMJnw0mMDp23pjKiUoQz'
@@ -24,7 +24,7 @@ def medir(R, agora):
         velho = {v['id'] for v in ler('videos.json', [])}; nv = {v['id']: v for v in ler('novos.json', [])}; nv.update({v['id']: v for v in N}); gravar('novos.json', list(nv.values())); base.update(nv)
         for p in R['videos']:
             if not p.get('tt') and p.get('posts', {}).get('tiktok'):
-                usados = {q.get('tt') for q in R['videos']}; c = [v for v in N if -900 <= v['t'] - p['quando'] <= 4 * 3600 and v['id'] not in usados]
+                usados = {q.get('tt') for q in R['videos']}; c = [v for v in N if -900 <= v['t'] - p['quando'] <= 5400 and v['id'] not in usados]
                 if c: p['tt'] = min(c, key=lambda v: abs(v['d'] - p['dur']) * 60 + abs(v['t'] - p['quando']))['id']
             v = next((v for v in N if v['id'] == p.get('tt')), None)
             if v and agora - v['t'] < 31 * 86400: p.setdefault('medidas', []).append([agora, v['v'], v['l'], v['c'], v['s'], v['f']]); p['medidas'] = p['medidas'][:1] + p['medidas'][1:][-60:]
@@ -36,7 +36,7 @@ def creditos(R, agora):
 
 
 def escolher(R, base, agora, max_letras):
-    ped = dict(videos=base, t=agora + 3600, semente=agora // 3600, usados=[v['texto'] for v in R['videos']][-60:], recentes=[v['h'] for v in R['videos']][-19:], cta=CFG['convite'], limpo=CFG['sem_palavrao'], longo=False, max_letras=max_letras)
+    ped = dict(videos=base, t=agora + 3600, semente=agora // 3600, usados=[v['texto'] for v in R['videos']][-60:], recentes=[v['h'] for v in R['videos']][-18:], aprendido=analise.notas_temas(R, agora), cta=CFG['convite'], limpo=CFG['sem_palavrao'], longo=False, max_letras=max_letras)
     f = AQ / 'pedido.tmp'; f.write_text(json.dumps(ped)); L = json.loads(subprocess.run(['node', str(AQ / 'motor/gerar.js'), str(f)], capture_output=True, text=True, check=True).stdout); f.unlink()
     if not L: sys.exit('Nenhum roteiro coube no limite de letras.')
     return L[0]
@@ -44,7 +44,7 @@ def escolher(R, base, agora, max_letras):
 
 def main():
     ag = datetime.now(BR); agora = int(ag.timestamp()); hoje = ag.date().isoformat(); R = ler('robo.json', {'videos': [], 'aviso': ''}); R['aviso'] = ''
-    base = medir(R, agora); R['rodou'] = agora; gravar('robo.json', R)
+    base = medir(R, agora); R['rodou'] = agora; gravar('robo.json', R); reps = ler('repost.json', {'feitos': []})['feitos']; analise.painel(R, reps, cfg=None if TESTE else CFG)
     h, m = map(int, CFG['horario'].split(':')); vaga = ag.replace(hour=h, minute=m, second=0, microsecond=0)
     tem_voz = bool(os.environ.get('ELEVENLABS_API_KEY', '').strip()); tem_b = bool(os.environ.get('BUFFER_API_KEY', '').strip()); pend = AQ / 'pendente'
     def para(msg, erro=False):
@@ -62,8 +62,6 @@ def main():
         if tem_voz: creditos(R, agora)
         if not CFG['ligado']: para('Robô pausado.')
         if any(v['dia'] == hoje for v in R['videos']): para('O vídeo de hoje já foi feito.')
-        import repost
-        if repost.dia_de_repost(ag.date()): para('Hoje é dia de repostar um vídeo seu que deu certo.')
         if not tem_voz and not (pend / 'voz.mp3').exists(): para('Falta o segredo ELEVENLABS_API_KEY.', True)
         if not tem_b: para('Falta o segredo BUFFER_API_KEY.', True)
         if 'tiktok' not in canais: para('Conecte o TikTok no Buffer.', True)
@@ -97,6 +95,7 @@ def main():
     quando = vaga.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'); nome = f'pina-{hoje}.mp4'
     p = dict(dia=hoje, h=z['h'], nome=z['n'], texto=z['x'], letras=len(z['x']), gasto=z.get('gasto', 0), modelo=z.get('mod', ''), dur=dur, prev=[round(z['baixo']), round(z['alto'])], chance=round(z['ch'], 3), quando=int(vaga.timestamp()), posts={})
     p['posts']['tiktok'] = B.postar(canais['tiktok'], f'{z["n"]}. ' + (CFG.get('chamada', '') + ' ' if CFG.get('chamada') else '') + CFG['hashtags'], quando, mp4, nome); R['videos'].append(p); shutil.rmtree(pend, ignore_errors=True); gravar('robo.json', R); print(f'TikTok agendado para {vaga:%d/%m %H:%M}.')
+    analise.painel(R, reps, dict(dia=hoje, tipo='pina', nome=z['n'], motivo=f'História que ainda não saiu, com a maior nota entre as que restam. Previsão: {p["prev"][0]} a {p["prev"][1]} views.'))
     # o YouTube sai de manha cedo, pelo youtube.py: a cota do Buffer zera as 5h
     if tem_voz: creditos(R, agora)
     gravar('robo.json', R)

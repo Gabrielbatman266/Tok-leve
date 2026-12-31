@@ -30,12 +30,14 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TESTE: ${{ inputs.teste }}
       - name: Repostar um sucesso no TikTok
         if: ${{ !inputs.teste }}
         run: python repost.py
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TESTE: ${{ inputs.testar_repost }}
       - name: Guardar o vídeo por 14 dias
         if: always()

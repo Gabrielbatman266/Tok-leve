@@ -1,4 +1,6 @@
-"""Leva um video por dia do TikTok para o YouTube Shorts, de manha cedo.
+"""Leva ate 3 videos por dia do TikTok para o YouTube Shorts.
+Com ZERNIO_API_KEY: completa os horarios de youtube_horarios, contando o que ja esta agendado no Metricool.
+Sem ela, cai no Buffer, com 1 por dia:
 O Buffer divide uma cota de Shorts entre todos os usuarios. Ela zera as 5h de Brasilia e pode acabar durante o dia.
 No plano gratis, cada canal posta 1 Short a cada 24 horas."""
 import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -71,7 +73,7 @@ def lista():
 def escolher(videos, est):
     pina = json.loads(PINA.read_text(encoding="utf-8"))["videos"] if PINA.exists() else []
     feitos = {**est["postados"], **{p["tt"]: 1 for p in pina if p.get("tt") and p["posts"].get("youtube")}}
-    perto = lambda v, ps: any(-900 <= (v.get("timestamp") or 0) - p["quando"] <= 14400 for p in ps)
+    perto = lambda v, ps: any(-900 <= (v.get("timestamp") or 0) - p["quando"] <= 5400 for p in ps)
     videos = [v for v in videos if not perto(v, [p for p in pina if p["posts"].get("youtube")])]
     rp = AQUI / "dados/repost.json"; rp = json.loads(rp.read_text(encoding="utf-8"))["feitos"] if rp.exists() else []
     videos = [v for v in videos if not perto(v, rp)]  # a copia repostada nao vai duas vezes para o YouTube
@@ -92,13 +94,17 @@ def escolher(videos, est):
             return max(frescos, key=lambda v: v["timestamp"]), "Pina nova"
         if modo == "pina":
             return None, ""
+    import analise as A
+    base = A.base(); ja = [A.palavras(base[i].get("x")) for i in feitos if i in base]
+    repetido = lambda v: any(A.igual(A.palavras(base.get(v["id"], {}).get("x")), k) for k in ja)
     if novos:
         return min(novos, key=lambda v: v["timestamp"]), "novo"
     if CFG["postar_antigos"]:
         tags = CFG["antigos_so_com_hashtag"]
         velhos = [v for v in pode if any(t in (v.get("title") or "").lower() for t in tags)]
-        if velhos:
-            return max(velhos, key=lambda v: v.get("view_count") or 0), "antigo"
+        for v in sorted(velhos, key=lambda v: -(v.get("view_count") or 0)):
+            if not repetido(v):  # outra versao do mesmo video ja foi para o canal
+                return v, "antigo"
     return None, ""
 
 
@@ -171,75 +177,134 @@ def no_canal(nome):
     return {t.strip().lower() for t in r.stdout.splitlines() if t.strip()}
 
 
+def agendados(est, dia):
+    """horarios do dia que ja tem video: Metricool (studio.json) e os do robo"""
+    st = AQUI / "dados/studio.json"
+    hs = [datetime.fromisoformat(f"{x['data']}T{x['hora']}:00-03:00") for x in (json.loads(st.read_text(encoding="utf-8")) if st.exists() else []) if x["data"] == dia]
+    return hs + [datetime.fromtimestamp(p["quando"], BR) for p in est["postados"].values() if p["dia"] == dia and p.get("quando")]
+
+
+def vagas_zernio(est, agora):
+    """horarios que faltam hoje, ate o limite do dia, com 2 h de distancia entre um e outro"""
+    cheios = agendados(est, agora.date().isoformat()); out = []
+    opcoes = [agora.replace(hour=int(h[:2]), minute=int(h[3:]), second=0, microsecond=0) for h in CFG["youtube_horarios"]]
+    for q in opcoes:
+        if len(cheios) + len(out) >= CFG["youtube_por_dia"]:
+            break
+        if q >= agora + timedelta(minutes=15) and all(abs((q - c).total_seconds()) >= 7200 for c in cheios + out):
+            out.append(q)
+    return out
+
+
+def conferir_zernio(est):
+    """post que falhou volta para a fila, no maximo 2 vezes"""
+    import zernio
+    for vid, p in list(est["postados"].items()):
+        if not p.get("zernio") or p.get("link") or time.time() < p["quando"] + 900:
+            continue
+        try:
+            sit, link, erro = zernio.situacao(p["zernio"])
+        except RuntimeError as e:
+            print("::warning::", e); continue
+        if link:
+            p["link"] = link
+        elif sit == "failed":
+            print(f"::warning::{p['titulo']} falhou no YouTube: {erro}")
+            est["falhas"][vid] = est["falhas"].get(vid, 0) + 1
+            del est["postados"][vid]
+
+
 def salvar(est):
     ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def preparar(v, t):
+    """baixa, converte e escreve titulo e descricao. Devolve (arquivo, titulo, descricao, tags)"""
+    link = f"https://www.tiktok.com/@{CFG['tiktok']}/video/{v['id']}"
+    r = ytdlp("-o", str(t / "o.%(ext)s"), "-f", "b[vcodec!=none]", link)
+    orig = next(t.glob("o.*"), None)
+    if r.returncode or not orig:
+        sys.exit("Download falhou:\n" + r.stderr[-800:])
+    final = t / "v.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                    "-maxrate", "3800k", "-bufsize", "7600k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                    "-map_metadata", "-1", "-movflags", "+faststart", final], check=True)
+    legenda = v.get("description") or v.get("title") or ""
+    tit = CFG.get("titulos", {}).get(v["id"]) or titulo(ouvir(final, t), legenda)  # titulo revisado tem prioridade: a fala automatica erra nomes
+    tags = list(dict.fromkeys(x.lower() for x in re.findall(r"#\w+", legenda)))[:5]
+    desc = "\n\n".join(x for x in (tit, CFG["descricao"], " ".join(tags)) if x)
+    print(f"Titulo: {tit}\n---\n{desc}\n---\n{final.stat().st_size / 1e6:.1f} MB")
+    return final, tit, desc, tags
+
+
+def pelo_buffer(org, ch, vaga, v, final, tit, desc):
+    r = gql("mutation($i:CreatePostInput!){createPost(input:$i){...on PostActionSuccess{post{id}}"
+            "...on MutationError{message}}}", {"i": {
+                "channelId": ch, "text": desc, "schedulingType": "automatic", "mode": "customScheduled",
+                "dueAt": vaga.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                "assets": [{"video": {"id": subir(final, org, v["id"])}}],
+                "metadata": {"youtube": {"title": tit, "categoryId": CFG["categoria"], "type": "short",
+                                         "privacy": CFG["privacidade"], "madeForKids": False}}}})["createPost"]
+    if r.get("post"):
+        return r["post"]["id"]
+    if not COTA.search(str(r.get("message"))):
+        sys.exit("O Buffer recusou o post: " + str(r.get("message")))
+    print("::warning::O Buffer nao aceitou YouTube automatico agora: " + str(r.get("message")))
+
+
 def main():
+    import zernio
     agora = datetime.now(BR)
     est = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {
         "inicio": int(agora.timestamp()) - 86400, "ultimo_dia": "", "postados": {}, "falhas": {}}
     hoje = agora.date().isoformat()
-    org = ch = vaga = None
     if not CFG["ligado"] or not CFG["postar_youtube"]:
         return print("YouTube desligado.")
-    if not TESTE and hoje < CFG.get("youtube_robo_desde", ""):
-        return print("O YouTube esta agendado pelo Metricool ate a vespera de", CFG["youtube_robo_desde"])
-    if not TESTE:
+    z = bool(zernio.chave()); org = ch = None
+    if TESTE:
+        vagas = [None]
+    elif z:
+        conferir_zernio(est); salvar(est)
+        vagas = vagas_zernio(est, agora)
+        if not vagas:
+            return print("YouTube de hoje completo, ou sem horario livre.")
+    else:
+        if hoje < CFG.get("youtube_robo_desde", ""):
+            return print("Sem ZERNIO_API_KEY. O YouTube segue pelo Metricool ate a vespera de", CFG["youtube_robo_desde"])
         if not CHAVE:
             return print("Sem BUFFER_API_KEY.")
         org, ch, nome = canal()
         print("Canal:", nome)
-        devolver_falhas(org, ch, est)
-        salvar(est)
+        devolver_falhas(org, ch, est); salvar(est)
         if est["ultimo_dia"] == hoje:
             return print("O video de hoje ja foi agendado.")
-        vaga = hora_livre(est, agora)
-        if not vaga:
+        vagas = [hora_livre(est, agora)]
+        if not vagas[0]:
             return print("Sem horario livre hoje. Volta amanha cedo.")
-
-    v, tipo = escolher(lista(), est)
-    if not v:
-        return print("Nenhum video na fila.")
-    link = f"https://www.tiktok.com/@{CFG['tiktok']}/video/{v['id']}"
-    print(f"Escolhido ({tipo}, {v.get('view_count')} views): {link}")
-    with tempfile.TemporaryDirectory() as t:
-        t = Path(t)
-        r = ytdlp("-o", str(t / "o.%(ext)s"), "-f", "b[vcodec!=none]", link)
-        orig = next(t.glob("o.*"), None)
-        if r.returncode or not orig:
-            sys.exit("Download falhou:\n" + r.stderr[-800:])
-        final = t / "v.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
-                        "-maxrate", "3800k", "-bufsize", "7600k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-                        "-map_metadata", "-1", "-movflags", "+faststart", final], check=True)
-        legenda = v.get("description") or v.get("title") or ""
-        tit = titulo(ouvir(final, t), legenda)
-        if tit != CFG["titulo_reserva"] and tit.lower() in no_canal(CFG["youtube"]) and not TESTE:
-            est["postados"][v["id"]] = {"buffer": "", "titulo": tit, "dia": hoje, "quando": 0}
-            salvar(est)
-            print("Esse video ja esta no canal. Indo para o proximo.")
-            return main()
-        tags = list(dict.fromkeys(x.lower() for x in re.findall(r"#\w+", legenda)))[:5]
-        desc = "\n\n".join(x for x in (tit, CFG["descricao"], " ".join(tags)) if x)
-        print(f"Titulo: {tit}\n---\n{desc}\n---\n{final.stat().st_size / 1e6:.1f} MB")
-        if TESTE:
-            return print("TESTE: nada foi postado.")
-        r = gql("mutation($i:CreatePostInput!){createPost(input:$i){...on PostActionSuccess{post{id}}"
-                "...on MutationError{message}}}", {"i": {
-                    "channelId": ch, "text": desc, "schedulingType": "automatic", "mode": "customScheduled",
-                    "dueAt": vaga.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-                    "assets": [{"video": {"id": subir(final, org, v["id"])}}],
-                    "metadata": {"youtube": {"title": tit, "categoryId": CFG["categoria"], "type": "short",
-                                             "privacy": CFG["privacidade"], "madeForKids": False}}}})["createPost"]
-        if not r.get("post"):
-            if COTA.search(str(r.get("message"))):
-                return print("::warning::O Buffer nao aceitou YouTube automatico agora: " + str(r.get("message")))
-            sys.exit("O Buffer recusou o post: " + str(r.get("message")))
-    est["postados"][v["id"]] = {"buffer": r["post"]["id"], "titulo": tit, "dia": hoje, "quando": int(vaga.timestamp())}
-    est["ultimo_dia"] = hoje
-    salvar(est)
-    print(f"Agendado para {vaga:%d/%m %H:%M}.")
+    videos = lista(); titulos = no_canal(CFG["youtube"]); pulos = 0
+    while vagas and pulos < 6:
+        v, tipo = escolher(videos, est)
+        if not v:
+            return print("Nenhum video na fila.")
+        print(f"Escolhido ({tipo}, {v.get('view_count')} views): {v['id']}")
+        with tempfile.TemporaryDirectory() as t:
+            final, tit, desc, tags = preparar(v, Path(t))
+            if TESTE:
+                return print("TESTE: nada foi postado.")
+            if tit != CFG["titulo_reserva"] and tit.lower() in titulos:
+                est["postados"][v["id"]] = {"buffer": "", "titulo": tit, "dia": hoje, "quando": 0}; salvar(est); pulos += 1
+                print("Esse video ja esta no canal. Indo para o proximo."); continue
+            vaga = vagas.pop(0); post = {"buffer": "", "titulo": tit, "dia": hoje, "quando": int(vaga.timestamp())}
+            if z:
+                post["zernio"] = zernio.postar("youtube", CFG["zernio"]["youtube"], desc, vaga.isoformat(), final, f"{v['id']}-{hoje}.mp4", {
+                    "title": tit, "visibility": CFG["privacidade"], "categoryId": CFG["categoria"], "madeForKids": False}, [x[1:] for x in tags])
+            else:
+                post["buffer"] = pelo_buffer(org, ch, vaga, v, final, tit, desc)
+                if not post["buffer"]:
+                    return
+                est["ultimo_dia"] = hoje
+        est["postados"][v["id"]] = post; titulos.add(tit.lower()); salvar(est)
+        print(f"Agendado para {vaga:%d/%m %H:%M}.")
 
 
 if __name__ == "__main__":

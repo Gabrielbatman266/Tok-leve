@@ -1,9 +1,10 @@
-"""Dia sim, dia nao: baixa um video antigo que deu certo e posta de novo no TikTok.
+"""Dia sim, dia nao, alem da Pina: baixa um video antigo que deu certo e posta de novo no TikTok.
+So entra video que nunca foi repetido: no perfil, a 1a copia ainda rende e da 2a em diante despenca (105 mil, 8,9 mil, 4,6 mil, 583, 580).
 Trava: se os 3 ultimos repostes renderem muito menos que os videos normais, para sozinho e a Pina volta a ser diaria."""
 import json, statistics, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import buffer as B, youtube as Y
+import analise as A, buffer as B, youtube as Y
 
 CFG = Y.CFG; ARQ = Y.AQUI / "dados/repost.json"; BR = Y.BR
 
@@ -21,7 +22,7 @@ def dia_de_repost(dia):
 
 
 def perto(v, quando):
-    return -900 <= (v.get("timestamp") or 0) - quando <= 14400
+    return -900 <= (v.get("timestamp") or 0) - quando <= 5400
 
 
 def medir(videos, e, agora):
@@ -49,7 +50,12 @@ def escolher(videos, e, agora):
             and (v.get("track") or "").lower().startswith(Y.SOM)
             and any(t in (v.get("title") or "").lower() for t in tags)
             and not any(perto(v, p["quando"]) for p in e["feitos"])]
-    return max(pode, key=lambda v: v["view_count"]) if pode else None
+    base = A.base()
+    for v in sorted(pode, key=lambda v: -v["view_count"]):
+        c = A.copias(v["id"], base, e["feitos"])
+        if not c: return v
+        print(f"Pulei {v['id']} ({v['view_count']} views): ja foi repetido {len(c)}x.")
+    return None
 
 
 def chamada(orig, seg=5.0):
@@ -72,11 +78,10 @@ def ja_chama(v):
 
 def main():
     ag = datetime.now(BR); agora = time.time(); hoje = ag.date().isoformat(); e = estado()
-    h, m = map(int, CFG["horario"].split(":")); vaga = ag.replace(hour=h, minute=m, second=0, microsecond=0)
+    h, m = map(int, CFG["repost_horario"].split(":")); vaga = ag.replace(hour=h, minute=m, second=0, microsecond=0)
     if not Y.TESTE:
         if not CFG["ligado"] or not dia_de_repost(ag.date()): return print("Hoje nao e dia de reposte.")
         if any(p["dia"] == hoje for p in e["feitos"]): return print("O reposte de hoje ja foi agendado.")
-        if Y.PINA.exists() and any(p["dia"] == hoje for p in json.loads(Y.PINA.read_text(encoding="utf-8"))["videos"]): return print("O TikTok de hoje ja tem a Pina.")
         if not Y.CHAVE: return print("Sem BUFFER_API_KEY.")
         if ag > vaga - timedelta(minutes=10): return print("O horario de hoje ja passou.")
         canal = B.canais().get("tiktok") or sys.exit("Conecte o TikTok no Buffer.")
@@ -99,6 +104,7 @@ def main():
             (Y.AQUI / "saida").mkdir(exist_ok=True); (Y.AQUI / "saida/video.mp4").write_bytes(mp4.read_bytes()); return print("TESTE: nada foi postado.")
         b = B.postar(canal, leg, vaga.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"), mp4, f"reposte-{hoje}.mp4")
     e["feitos"].append({"id": v["id"], "dia": hoje, "quando": int(vaga.timestamp()), "buffer": b, "antes": v["view_count"], "legenda": leg[:120]}); salvar(e)
+    A.painel(A.ler("robo.json", {"videos": []}), e["feitos"], dict(dia=hoje, tipo="reposte", nome=leg[:60], motivo=f"Sucesso de {v['view_count']} views que nunca foi repetido."))
     print(f"Reposte agendado para {vaga:%d/%m %H:%M}.")
 
 
