@@ -1,0 +1,56 @@
+{
+ "quando": 1798706159,
+ "normal": 1853.0,
+ "temas": {
+  "virada": 0.039
+ },
+ "posts": [
+  {
+   "id": "7724485859445214485",
+   "dia": "2026-12-28",
+   "tipo": "pina",
+   "nome": "Virada do ano",
+   "horas": 58,
+   "views": 1603,
+   "contra_normal": 0.87,
+   "salvos": 2.6,
+   "compart": 0.7
+  },
+  {
+   "id": "7725228221012151558",
+   "dia": "2026-12-30",
+   "tipo": "pina",
+   "nome": "Virada do ano",
+   "horas": 10,
+   "views": 234,
+   "contra_normal": 0.13,
+   "salvos": 4.3,
+   "compart": 0.4
+  },
+  {
+   "id": "7724856914324065537",
+   "dia": "2026-12-29",
+   "tipo": "reposte",
+   "nome": "reposte",
+   "horas": 34,
+   "views": 608,
+   "contra_normal": 0.33,
+   "salvos": 2.1,
+   "compart": 0.5
+  }
+ ],
+ "escolhas": [
+  {
+   "dia": "2026-12-31",
+   "tipo": "pina",
+   "nome": "Batendo na porta aberta",
+   "motivo": "História que ainda não saiu, com a maior nota entre as que restam. Previsão: 671 a 3868 views."
+  },
+  {
+   "dia": "2026-12-31",
+   "tipo": "reposte",
+   "nome": "🔮 Tira tuas 3 cartas grátis no link da bio #magia #psicologi",
+   "motivo": "Sucesso de 35900 views que nunca foi repetido."
+  }
+ ]
+}

@@ -75,6 +75,14 @@
      3,
      11,
      39
+    ],
+    [
+     1798705980,
+     1603,
+     278,
+     3,
+     12,
+     41
     ]
    ]
   },
@@ -105,29 +113,57 @@
      1,
      0,
      6
+    ],
+    [
+     1798705980,
+     234,
+     46,
+     1,
+     1,
+     10
     ]
    ]
+  },
+  {
+   "dia":"2026-12-31",
+   "h":"porta",
+   "nome":"Batendo na porta aberta",
+   "texto":"Para de implorar pelo que já é seu, porra! Trinta e três vezes no caderno. A Pina escrevia: o Luca me ama. E na linha de baixo: será? Até que ela foi falar com o Jeff, o cara mais inteligente do mundo. Pina, você entrega o pedido e puxa de volta pra conferir. Quem pergunta será responde não. E aí o universo fala: beleza, então é assim. Apaga o será. Deixa só o é, caralho. Presta atenção: você não corre atrás do que já é seu. Então taca o foda-se, caralho! Sentiu medo? Foda-se! Bateu dúvida? Foda-se! Esqueceu de afirmar? Foda-se! A vela apagou? Foda-se! E a Pina tacou. Dormiu sem pedir nada. Pela primeira vez, só agradeceu. Não era fingimento. Ela tinha esquecido mesmo. O Luca mandou: acordei com vontade de te ver. Ela nem lembrava do caderno. Eu falei. Não é querer, é assumir. Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio. Apaga o será. Taca o foda-se, porra!",
+   "letras":917,
+   "gasto":562,
+   "modelo":"eleven_v3",
+   "dur":70,
+   "prev":[
+    671,
+    3868
+   ],
+   "chance":0.156,
+   "quando":1798756200,
+   "posts":{
+    "tiktok":"6b3613a26fcef7f14c6df916"
+   }
   }
  ],
- "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798675244,
+ "aviso":"",
+ "rodou":1798705980,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
  },
  "eleven":{
   "plano":"starter",
-  "usado":4480,
+  "usado":5042,
   "total":30094,
   "renova":1800374788,
-  "livre":25614,
+  "livre":25052,
   "dias":20,
-  "custo":895,
-  "cabem":27,
-  "por_dia":1281,
-  "por_mes":33,
-  "quando":1798675244,
-  "custo_letra":1.0
+  "custo":546,
+  "cabem":43,
+  "por_dia":1253,
+  "por_mes":55,
+  "quando":1798705980,
+  "custo_letra":0.606
  },
- "letras_medias":895
+ "letras_medias":902,
+ "custo_letra":0.6056
 }
