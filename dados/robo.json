@@ -91,6 +91,14 @@
      3,
      12,
      40
+    ],
+    [
+     1798740537,
+     1676,
+     286,
+     2,
+     12,
+     43
     ]
    ]
   },
@@ -137,6 +145,14 @@
      1,
      1,
      10
+    ],
+    [
+     1798740537,
+     266,
+     50,
+     1,
+     1,
+     10
     ]
    ]
   },
@@ -161,7 +177,7 @@
   }
  ],
  "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798709804,
+ "rodou":1798740537,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -172,12 +188,12 @@
   "total":30094,
   "renova":1800374788,
   "livre":25052,
-  "dias":20,
+  "dias":19,
   "custo":546,
   "cabem":43,
-  "por_dia":1253,
+  "por_dia":1319,
   "por_mes":55,
-  "quando":1798709804,
+  "quando":1798740537,
   "custo_letra":0.606
  },
  "letras_medias":902,

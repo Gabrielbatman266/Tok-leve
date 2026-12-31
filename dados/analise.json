@@ -1,8 +1,8 @@
 {
- "quando": 1798709807,
- "normal": 1853.0,
+ "quando": 1798740541,
+ "normal": 1822.5,
  "temas": {
-  "virada": 0.039
+  "virada": 0.044
  },
  "posts": [
   {
@@ -10,10 +10,10 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 59,
-   "views": 1606,
-   "contra_normal": 0.87,
-   "salvos": 2.5,
+   "horas": 68,
+   "views": 1676,
+   "contra_normal": 0.92,
+   "salvos": 2.6,
    "compart": 0.7
   },
   {
@@ -21,10 +21,10 @@
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 11,
-   "views": 237,
-   "contra_normal": 0.13,
-   "salvos": 4.2,
+   "horas": 20,
+   "views": 266,
+   "contra_normal": 0.15,
+   "salvos": 3.8,
    "compart": 0.4
   },
   {
@@ -32,10 +32,10 @@
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 35,
-   "views": 609,
-   "contra_normal": 0.33,
-   "salvos": 2.1,
+   "horas": 44,
+   "views": 641,
+   "contra_normal": 0.35,
+   "salvos": 2.0,
    "compart": 0.5
   }
  ],
