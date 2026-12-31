@@ -1,5 +1,5 @@
 {
- "quando": 1798706159,
+ "quando": 1798709807,
  "normal": 1853.0,
  "temas": {
   "virada": 0.039
@@ -10,10 +10,10 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 58,
-   "views": 1603,
+   "horas": 59,
+   "views": 1606,
    "contra_normal": 0.87,
-   "salvos": 2.6,
+   "salvos": 2.5,
    "compart": 0.7
   },
   {
@@ -21,10 +21,10 @@
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 10,
-   "views": 234,
+   "horas": 11,
+   "views": 237,
    "contra_normal": 0.13,
-   "salvos": 4.3,
+   "salvos": 4.2,
    "compart": 0.4
   },
   {
@@ -32,8 +32,8 @@
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 34,
-   "views": 608,
+   "horas": 35,
+   "views": 609,
    "contra_normal": 0.33,
    "salvos": 2.1,
    "compart": 0.5
