@@ -3,6 +3,10 @@ gancho do Luca > dor concreta > Jeff com uma metafora > virada > foda-se da mesm
 mae = id do sucesso que serviu de molde. O robo usa primeiro os moldes que mais rendem."""
 from cenas import V, conv, aviso, LU, QN, Q, R, T, P, F, N
 GANCHO = 'Taca o foda-se pro Luca, caralho!'
+# variacoes do bordao: sempre "Taca o foda-se" + Luca + "caralho". Saem em 1 a cada 3 videos.
+VARIA = {'pedestal2': 'pro pedestal do Luca', 'querer2': 'pro sumiço do Luca', 'detetive': 'pro "tá" do Luca', 'sol2': 'pro humor do Luca', 'corda': 'e solta o Luca', 'oculos': 'e esquece o Luca',
+         'mesa': 'pras migalhas do Luca', 'textao': 'e não explica nada pro Luca', 'jardim': 'pra demora do Luca', 'mochila': 'pro Luca e pro resto', 'jurado': 'pra opinião do Luca', 'podio2': 'pras curtidas do Luca',
+         'gaveta': 'pro online do Luca', 'etiqueta': 'pras dúvidas do Luca', 'montanha': 'pro drama do Luca', 'espelho2': 'e para de esperar o Luca', 'casa': 'pro "oi, sumida" do Luca', 'radio': 'e tira o Luca da cabeça', 'coroa': 'e não corre atrás do Luca', 'filme': 'e tira o Luca do seu filme'}
 PONTE = 'Até que ela foi falar com o Jeff, o cara mais inteligente do mundo.'
 CARTAS = 'Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio.'
 QUERER, PEDESTAL, SECAS, ENDEUSAR, SOL, OPCAO, OUTRA, CONTROLE, SENSACAO, SERIO, CABECA = ('7709332359698533652', '7708817892329999637', '7710436307608096021', '7711147170564443413', '7710096167429803284',
@@ -16,8 +20,8 @@ def hist(id, nome, tema, mae, dor, jeff, virada, fodas, muda, volta, falei, fech
     d, j, p, l = cena; V[id] = dict(d=[d], j=[j], p=[p], l=[l])
 
 
-def roteiro(id, cta=True):
-    z = dict(H[id]); z['p'] = [[k, (' '.join([t[0]] + ([CARTAS] if cta else []) + [t[1]]) if k == 'Fecho' else t)] for k, t in z['p']]
+def roteiro(id, cta=True, varia=False):
+    z = dict(H[id]); g = f'Taca o foda-se {VARIA[id]}, caralho!' if varia else GANCHO; z['p'] = [[k, (' '.join([t[0]] + ([CARTAS] if cta else []) + [t[1]]) if k == 'Fecho' else g if k == 'Gancho' else t)] for k, t in z['p']]
     z['x'] = ' '.join(t for _, t in z['p']); z['idx'] = dict(g=1, d=0, j=0, l=0); return z
 
 

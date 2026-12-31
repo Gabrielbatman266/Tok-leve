@@ -39,7 +39,7 @@ def escolher(R, base, agora, max_letras):
     """pega a historia inteira que ainda nao saiu com a maior nota: views do sucesso que serviu de molde + resultado dos videos novos"""
     import historias
     saiu = [v['h'] for v in R['videos']]; notas = analise.notas_moldes(R, agora); ult = R['videos'][-1].get('mae') if R['videos'] else None
-    Z = [dict(historias.roteiro(h, CFG['convite'] != 'nao'), d=0) for h in historias.H]
+    Z = [dict(historias.roteiro(h, CFG['convite'] != 'nao', len(saiu) % 3 == 2), d=0) for h in historias.H]
     for z in Z: z['d'] = round(len(z['x']) / 13.2)
     f = AQ / 'pedido.tmp'; f.write_text(json.dumps(dict(videos=base, t=agora + 3600, prontos=[dict(h=z['h'], x=z['x'], d=z['d']) for z in Z])))
     P = {q['h']: q for q in json.loads(subprocess.run(['node', str(AQ / 'motor/gerar.js'), str(f)], capture_output=True, text=True, check=True).stdout)}; f.unlink()

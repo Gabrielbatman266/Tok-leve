@@ -4,7 +4,7 @@ from pathlib import Path
 import cairo, numpy as np
 import video, historias
 P = Path('/tmp/prova'); P.mkdir(exist_ok=True)
-T = {h: historias.roteiro(h) for h in historias.H}; so = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+T = {h: historias.roteiro(h, True, len(sys.argv) > 2) for h in historias.H}; so = sys.argv[1].split(',') if len(sys.argv) > 1 else None
 n = 0; longas = []
 for k, z in T.items():
     if so and k not in so: continue
