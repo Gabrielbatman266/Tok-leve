@@ -67,6 +67,14 @@
      3,
      8,
      37
+    ],
+    [
+     1798675244,
+     1498,
+     264,
+     3,
+     11,
+     39
     ]
    ]
   },
@@ -87,11 +95,22 @@
    "quando":1798669800,
    "posts":{
     "tiktok":"6b34d1ba131484acae6ebce3"
-   }
+   },
+   "tt":"7725228221012151558",
+   "medidas":[
+    [
+     1798675244,
+     182,
+     36,
+     1,
+     0,
+     6
+    ]
+   ]
   }
  ],
  "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798653626,
+ "rodou":1798675244,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
@@ -107,7 +126,7 @@
   "cabem":27,
   "por_dia":1281,
   "por_mes":33,
-  "quando":1798653626,
+  "quando":1798675244,
   "custo_letra":1.0
  },
  "letras_medias":895
