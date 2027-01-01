@@ -38,6 +38,9 @@ def situacao(pid):
     return p.get('status') or r.get('status'), p.get('platformPostUrl'), p.get('error')
 
 
+def tentar(pid): http('POST', f'/posts/{pid}/retries', {}, f'tok-leve/retry/{pid}/{int(time.time() // 3600)}')
+
+
 def metricas(conta, de, ate):
     """uma linha por post, com tudo que a rede entrega (inclui os que nao sairam pelo Zernio)"""
     out = []; cur = ''

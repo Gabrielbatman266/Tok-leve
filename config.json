@@ -9,10 +9,18 @@
   "repost_min_dias": 30,
   "postar_youtube": true,
   "youtube_robo_desde": "2027-01-11",
-  "youtube_fila": ["7709990367390616884"],
+  "youtube_fila": [],
   "youtube_por_dia": 3,
-  "youtube_horarios": ["12:00", "18:00", "21:00", "15:00"],
-  "zernio": { "youtube": "6b360b4c44f485cc948966a7", "tiktok": "6b360bd3d7710dc18af51b79" },
+  "youtube_horarios": [
+    "12:00",
+    "18:00",
+    "21:00",
+    "15:00"
+  ],
+  "zernio": {
+    "youtube": "6b360b4c44f485cc948966a7",
+    "tiktok": "6b360bd3d7710dc18af51b79"
+  },
   "titulos": {
     "7709990367390616884": "Quanto mais você controla, mais ele escapa | Pina e Luca",
     "7676632230222990612": "Quanto mais eu solto, mais piora: por quê?",
@@ -47,12 +55,18 @@
   "hashtags": "#leidasuposicao #magia #psicologia #mentalidade",
   "youtube_antigos": {
     "postar_antigos": true,
-    "antigos_so_com_hashtag": ["leidasuposi", "mentalidade", "magia", "manifesta"],
+    "antigos_so_com_hashtag": [
+      "leidasuposi",
+      "mentalidade",
+      "magia",
+      "manifesta"
+    ],
     "min_segundos": 15,
     "pular": []
   },
   "titulo_reserva": "Lei da suposição na prática",
   "descricao": "🔮 Tarô grátis, consultoria e mentoria com o Jeff:\nhttps://gabrielbatman266.github.io/Link-leve-jeff/?utm_source=youtube\n\nLei da suposição com o Jeff. No TikTok: @jeffinsane",
   "privacidade": "public",
-  "categoria": "27"
+  "categoria": "27",
+  "youtube_pina_limpa": true
 }

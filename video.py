@@ -233,10 +233,10 @@ class Filme:
             c.save(); f.cam(c, t, 1.0, 1.08, dur, cy=1000, treme=max(0, .5 - t * 2)); f.bg(c, 'laje-dia', t, dur); D.ator(c, 'jeff', 540, 1610, 1.5, t, e='confiante', fala=m, pose=POS['cruzado']); c.restore(); D.titulo(c, 'EU FALEI.', 540, 300, 178, 'amarelo', -.03, salto(t / .28))
         return d
     def convite(f):
-        cons = any('onsultoria' in b[1] for b in f.r['p'])
+        cons = any('onsultoria' in b[1] for b in f.r['p']); canal = 'link do canal' in f.r['x']
         def d(c, t, dur, m):
             D.raios(c, '#2a1a66', '#352379', t); D.brilho(c, 540, 900, 700, '#b58cf0', .5); D.objeto(c, 'cartas', 540, 790, 1.5, t); D.ator(c, 'jeff', 540, 2190, 1.3, t, e='confiante', fala=m, pose=POS['maos'], rim='#ffd97a')
-            D.titulo(c, 'FALA COM O JEFF' if cons else 'SUAS 3 CARTAS', 540, 260, 124, 'lilas', -.02, salto(t / .28)); t > .3 and D.fita(c, 'CONSULTORIA' if cons else 'DE GRAÇA', 540, 400, 104, 'verde', .02, salto((t - .3) / .28)); t > dur * .45 and D.fita(c, 'LINK NA BIO', 540, 1180, 104 + 5 * math.sin(t * 9), 'amarelo', -.02, salto((t - dur * .45) / .28))
+            D.titulo(c, 'FALA COM O JEFF' if cons else 'SUAS 3 CARTAS', 540, 260, 124, 'lilas', -.02, salto(t / .28)); t > .3 and D.fita(c, 'CONSULTORIA' if cons else 'DE GRAÇA', 540, 400, 104, 'verde', .02, salto((t - .3) / .28)); t > dur * .45 and D.fita(c, 'LINK NO CANAL' if canal else 'LINK NA BIO', 540, 1180, 104 + 5 * math.sin(t * 9), 'amarelo', -.02, salto((t - dur * .45) / .28))
         return d
     def final(f, fr):
         at = next((f.w[s[1]]['s'] - f.w[fr[0][1]]['s'] for s in fr if re.match(r'(Taca|Liga)', s[0])), 1); s0 = re.sub(r'[.!]+$', '', fr[0][0]); f.sfx.append((f.w[fr[0][1]]['s'] + at, 'carimbo')); L0 = linhas(s0.upper(), 16); dane = 'Liga' in fr[-1][0]

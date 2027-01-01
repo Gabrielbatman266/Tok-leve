@@ -8,12 +8,13 @@ on:
       teste: { description: "Só testar: faz o vídeo, não posta", type: boolean, default: false }
       testar_repost: { description: "Só testar o reposte: baixa, não posta", type: boolean, default: false }
       refazer: { description: "Trocar o vídeo da Pina de hoje por um novo", type: boolean, default: false }
+      lote: { description: "Fazer N vídeos limpos sem postar (0 = normal)", type: string, default: "0" }
 permissions: { contents: write }
 concurrency: { group: pina, cancel-in-progress: false }
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +27,7 @@ jobs:
           mkdir -p ~/.fonts && cp fontes/*.ttf ~/.fonts/ && fc-cache -f
           pip install -q -U "yt-dlp[default,curl-cffi]" && pip install -q pycairo numpy faster-whisper
       - name: Fazer e postar
-        if: ${{ !inputs.testar_repost }}
+        if: ${{ !inputs.testar_repost && (inputs.lote || '0') == '0' }}
         run: python pina.py
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -35,19 +36,30 @@ jobs:
           TESTE: ${{ inputs.teste }}
           REFAZER: ${{ inputs.refazer }}
       - name: Repostar um sucesso no TikTok
-        if: ${{ !inputs.teste }}
+        if: ${{ !inputs.teste && (inputs.lote || '0') == '0' }}
         run: python repost.py
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TESTE: ${{ inputs.testar_repost }}
+      - name: Pina limpa para o YouTube
+        if: ${{ !cancelled() && !inputs.testar_repost && !inputs.teste }}
+        run: python limpo.py
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          LOTE: ${{ inputs.lote }}
+      - name: Guardar os limpos do lote
+        if: ${{ !cancelled() && (inputs.lote || '0') != '0' }}
+        uses: actions/upload-artifact@v4
+        with: { name: limpos, path: saida/limpos, if-no-files-found: ignore, retention-days: 14 }
       - name: Guardar o vídeo por 14 dias
         if: always()
         uses: actions/upload-artifact@v4
-        with: { name: video, path: saida/video.mp4, if-no-files-found: ignore, retention-days: 14 }
+        with: { name: video, path: "saida*/video.mp4", if-no-files-found: ignore, retention-days: 14 }
       - name: Salvar métricas
         if: always()
         run: |
           git config user.name "robo-da-pina"; git config user.email "robo@users.noreply.github.com"
-          git add -A dados pendente 2>/dev/null || git add -A dados
+          git add -A dados; git add -A pendente 2>/dev/null || true; git add -A pendente_yt 2>/dev/null || true
           git diff --cached --quiet || { git commit -qm "Métricas e vídeo do dia"; git pull -q --rebase; git push -q; }

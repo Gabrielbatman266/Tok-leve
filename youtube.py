@@ -83,6 +83,9 @@ def escolher(videos, est):
             and est["falhas"].get(v["id"], 0) < 2
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180
             and (v.get("track") or "").lower().startswith(SOM)]
+    import analise as A
+    base = A.base(); pesado = lambda v: A.pesado((base.get(v["id"]) or {}).get("x"))
+    pode = [v for v in pode if not pesado(v)]  # "foda-se" no YouTube vira 18+ e o video morre
     for i in CFG.get("youtube_fila", []):  # escolhidos a mao passam na frente
         v = next((v for v in pode if v["id"] == i), None)
         if v:
@@ -98,15 +101,14 @@ def escolher(videos, est):
             return max(frescos, key=lambda v: v["timestamp"]), "Pina nova"
         if modo == "pina":
             return None, ""
-    import analise as A
-    base = A.base(); ja = [A.palavras(base[i].get("x")) for i in feitos if i in base]
+    ja = [A.palavras(base[i].get("x")) for i in feitos if i in base]
     repetido = lambda v: any(A.igual(A.palavras(base.get(v["id"], {}).get("x")), k) for k in ja)
     if novos:
         return min(novos, key=lambda v: v["timestamp"]), "novo"
     if CFG["postar_antigos"]:
         tags = CFG["antigos_so_com_hashtag"]
         velhos = [v for v in pode if any(t in (v.get("title") or "").lower() for t in tags)]
-        for v in sorted(velhos, key=lambda v: -(v.get("view_count") or 0)):
+        for v in sorted(velhos, key=lambda v: -A.nota_antigo(v, base)):
             if not repetido(v):  # outra versao do mesmo video ja foi para o canal
                 return v, "antigo"
     return None, ""
@@ -188,12 +190,20 @@ def agendados(est, dia):
     return hs + [datetime.fromtimestamp(p["quando"], BR) for p in est["postados"].values() if p["dia"] == dia and p.get("quando")]
 
 
-def vagas_zernio(est, agora):
+def guardar_para_pina(est, agora):
+    """ate as 18h, deixa 1 lugar do dia para a Pina limpa (limpo.py); depois disso libera"""
+    f = AQUI / "dados/limpos.json"; L = json.loads(f.read_text(encoding="utf-8"))["videos"] if f.exists() else []
+    feita = any(k.startswith("pina-") and p["dia"] == agora.date().isoformat() for k, p in est["postados"].items())
+    return int(CFG.get("youtube_pina_limpa", False) and not feita and agora.hour < 18 and len(L) < 20)
+
+
+def vagas_zernio(est, agora, reservar=True):
     """horarios que faltam hoje, ate o limite do dia, com 2 h de distancia entre um e outro"""
+    limite = CFG["youtube_por_dia"] - (guardar_para_pina(est, agora) if reservar else 0)
     cheios = agendados(est, agora.date().isoformat()); out = []
     opcoes = [agora.replace(hour=int(h[:2]), minute=int(h[3:]), second=0, microsecond=0) for h in CFG["youtube_horarios"]]
     for q in opcoes:
-        if len(cheios) + len(out) >= CFG["youtube_por_dia"]:
+        if len(cheios) + len(out) >= limite:
             break
         if q >= agora + timedelta(minutes=15) and all(abs((q - c).total_seconds()) >= 7200 for c in cheios + out):
             out.append(q)
@@ -215,6 +225,11 @@ def conferir_zernio(est):
         elif sit == "failed":
             print(f"::warning::{p['titulo']} falhou no YouTube: {erro}")
             est["falhas"][vid] = est["falhas"].get(vid, 0) + 1
+            if vid.startswith("pina-"):  # a voz ja foi paga: manda o mesmo arquivo de novo
+                if est["falhas"][vid] <= 3:
+                    try: zernio.tentar(p["zernio"])
+                    except RuntimeError as e: print("::warning::", e)
+                continue
             del est["postados"][vid]
 
 
@@ -269,6 +284,7 @@ def main():
         vagas = [None]
     elif z:
         conferir_zernio(est); salvar(est)
+        import analise; analise.medir_youtube(CFG, est)
         vagas = [agora + timedelta(minutes=10)] if os.environ.get("AGORA", "").lower() == "true" else vagas_zernio(est, agora)
         if not vagas:
             return print("YouTube de hoje completo, ou sem horario livre.")
