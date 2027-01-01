@@ -1,6 +1,6 @@
 {
- "quando": 1798828255,
- "normal": 1858,
+ "quando": 1798831495,
+ "normal": 1859,
  "temas": {
   "virada": 0.044
  },
@@ -10,9 +10,9 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 92,
-   "views": 1825,
-   "contra_normal": 0.98,
+   "horas": 93,
+   "views": 1833,
+   "contra_normal": 0.99,
    "salvos": 2.6,
    "compart": 0.7
   },
@@ -21,10 +21,10 @@
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 44,
-   "views": 314,
+   "horas": 45,
+   "views": 316,
    "contra_normal": 0.17,
-   "salvos": 2.9,
+   "salvos": 2.8,
    "compart": 0.3
   },
   {
@@ -32,10 +32,10 @@
    "dia": "2026-12-31",
    "tipo": "pina",
    "nome": "Para de querer ele",
-   "horas": 20,
-   "views": 847,
-   "contra_normal": 0.46,
-   "salvos": 3.8,
+   "horas": 21,
+   "views": 875,
+   "contra_normal": 0.47,
+   "salvos": 3.7,
    "compart": 0.6
   },
   {
@@ -43,8 +43,8 @@
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 68,
-   "views": 672,
+   "horas": 69,
+   "views": 676,
    "contra_normal": 0.36,
    "salvos": 1.9,
    "compart": 0.4
@@ -83,18 +83,18 @@
   "sol2": 2.197,
   "corda": 1.964,
   "oculos": 1.894,
-  "mesa": 1.977,
+  "mesa": 1.978,
   "textao": 1.859,
   "jardim": 2.514,
   "mochila": 2.344,
   "jurado": 2.271,
   "podio2": 1.969,
-  "gaveta": 1.835,
+  "gaveta": 1.836,
   "etiqueta": 1.859,
   "montanha": 1.894,
   "espelho2": 2.271,
-  "casa": 1.977,
-  "radio": 1.835,
+  "casa": 1.978,
+  "radio": 1.836,
   "coroa": 2.344,
   "filme": 2.197
  }
