@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       teste: { description: "Só testar: escolhe e baixa, não posta", type: boolean, default: false }
+      agora: { description: "Postar um vídeo daqui a 10 minutos", type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: pina, cancel-in-progress: false }
 jobs:
@@ -28,6 +29,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TESTE: ${{ inputs.teste }}
+          AGORA: ${{ inputs.agora }}
       - name: Salvar
         if: always()
         run: |

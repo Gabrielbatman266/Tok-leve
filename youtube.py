@@ -83,6 +83,10 @@ def escolher(videos, est):
             and est["falhas"].get(v["id"], 0) < 2
             and CFG["min_segundos"] <= (v.get("duration") or 0) <= 180
             and (v.get("track") or "").lower().startswith(SOM)]
+    for i in CFG.get("youtube_fila", []):  # escolhidos a mao passam na frente
+        v = next((v for v in pode if v["id"] == i), None)
+        if v:
+            return v, "fila"
     novos = [v for v in pode if (v.get("timestamp") or 0) >= est["inicio"] and not perto(v, pina)]  # Pina do robo entra pela fila de mais vistos
     agora = time.time()
     so_sucessos = datetime.now(BR).date().isoformat() <= CFG.get("youtube_so_sucessos_ate", "")
@@ -265,7 +269,7 @@ def main():
         vagas = [None]
     elif z:
         conferir_zernio(est); salvar(est)
-        vagas = vagas_zernio(est, agora)
+        vagas = [agora + timedelta(minutes=10)] if os.environ.get("AGORA", "").lower() == "true" else vagas_zernio(est, agora)
         if not vagas:
             return print("YouTube de hoje completo, ou sem horario livre.")
     else:

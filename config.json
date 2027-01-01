@@ -9,10 +9,12 @@
   "repost_min_dias": 30,
   "postar_youtube": true,
   "youtube_robo_desde": "2027-01-11",
+  "youtube_fila": ["7709990367390616884"],
   "youtube_por_dia": 3,
   "youtube_horarios": ["12:00", "18:00", "21:00", "15:00"],
   "zernio": { "youtube": "6b360b4c44f485cc948966a7", "tiktok": "6b360bd3d7710dc18af51b79" },
   "titulos": {
+    "7709990367390616884": "Quanto mais você controla, mais ele escapa | Pina e Luca",
     "7676632230222990612": "Quanto mais eu solto, mais piora: por quê?",
     "7699268335980072213": "O melhor método para quem tem dúvida",
     "7714439732553370901": "Pare de se importar com a pessoa específica",
