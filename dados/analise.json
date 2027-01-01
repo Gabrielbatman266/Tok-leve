@@ -1,6 +1,6 @@
 {
- "quando": 1798761268,
- "normal": 1855,
+ "quando": 1798797458,
+ "normal": 1856,
  "temas": {
   "virada": 0.044
  },
@@ -10,9 +10,9 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 73,
-   "views": 1727,
-   "contra_normal": 0.93,
+   "horas": 83,
+   "views": 1777,
+   "contra_normal": 0.96,
    "salvos": 2.6,
    "compart": 0.7
   },
@@ -21,31 +21,31 @@
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 25,
-   "views": 284,
-   "contra_normal": 0.15,
-   "salvos": 3.5,
-   "compart": 0.4
+   "horas": 35,
+   "views": 307,
+   "contra_normal": 0.17,
+   "salvos": 2.9,
+   "compart": 0.3
   },
   {
    "id": "7725599071343283457",
    "dia": "2026-12-31",
    "tipo": "pina",
    "nome": "Para de querer ele",
-   "horas": 1,
-   "views": 281,
-   "contra_normal": 0.15,
-   "salvos": 3.2,
-   "compart": 0.7
+   "horas": 11,
+   "views": 637,
+   "contra_normal": 0.34,
+   "salvos": 4.2,
+   "compart": 0.6
   },
   {
    "id": "7724856914324065537",
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 49,
-   "views": 655,
-   "contra_normal": 0.35,
+   "horas": 59,
+   "views": 665,
+   "contra_normal": 0.36,
    "salvos": 2.0,
    "compart": 0.5
   }
@@ -68,6 +68,12 @@
    "tipo": "pina",
    "nome": "Para de querer ele",
    "motivo": "Molde do sucesso de 106200 views, a maior nota entre as histórias que ainda não saíram."
+  },
+  {
+   "dia": "2027-01-01",
+   "tipo": "pina",
+   "nome": "Tira ele do pedestal",
+   "motivo": "Molde do sucesso de 48800 views, a maior nota entre as histórias que ainda não saíram."
   }
  ],
  "moldes": {
@@ -76,19 +82,19 @@
   "detetive": 2.278,
   "sol2": 2.197,
   "corda": 1.963,
-  "oculos": 1.892,
-  "mesa": 1.973,
-  "textao": 1.858,
+  "oculos": 1.893,
+  "mesa": 1.974,
+  "textao": 1.859,
   "jardim": 2.513,
   "mochila": 2.344,
-  "jurado": 2.27,
+  "jurado": 2.271,
   "podio2": 1.968,
-  "gaveta": 1.833,
-  "etiqueta": 1.858,
-  "montanha": 1.892,
-  "espelho2": 2.27,
-  "casa": 1.973,
-  "radio": 1.833,
+  "gaveta": 1.834,
+  "etiqueta": 1.859,
+  "montanha": 1.893,
+  "espelho2": 2.271,
+  "casa": 1.974,
+  "radio": 1.834,
   "coroa": 2.344,
   "filme": 2.197
  }

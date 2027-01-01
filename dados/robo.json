@@ -115,6 +115,14 @@
      2,
      12,
      45
+    ],
+    [
+     1798797332,
+     1777,
+     308,
+     2,
+     13,
+     47
     ]
    ]
   },
@@ -185,6 +193,14 @@
      1,
      1,
      10
+    ],
+    [
+     1798797332,
+     307,
+     54,
+     1,
+     1,
+     9
     ]
    ]
   },
@@ -217,31 +233,60 @@
      1,
      2,
      9
+    ],
+    [
+     1798797332,
+     637,
+     97,
+     1,
+     4,
+     27
     ]
    ]
+  },
+  {
+   "dia":"2027-01-01",
+   "h":"pedestal2",
+   "mae":"7708817892329999637",
+   "tema":"superior",
+   "nome":"Tira ele do pedestal",
+   "texto":"Taca o foda-se pro Luca, caralho! A Pina colocou o Luca num pedestal tão alto que já doía o pescoço. Ele mandava um oi, ela tremia. Ele sumia, ela achava que a culpa era dela. E quanto mais alto ele ficava, menor ela se sentia. Até que ela foi falar com o Jeff, o cara mais inteligente do mundo. Pina, sabe quem botou ele lá em cima? Você. Quem coloca alguém acima assume que tá embaixo. E de baixo, qualquer cara comum parece um deus. Desce ele de lá. O topo é seu, porra. Então taca o foda-se, caralho! Demorou pra responder? Foda-se! Foi seco? Foda-se! Tá se achando? Foda-se! E a Pina tacou. Subiu no lugar que sempre foi dela e olhou lá de cima. Sabe o que ela viu? Um cara normal, que esquece aniversário e queima miojo. O Luca não encolheu. Foi ela que cresceu. Uma semana depois ele mandou: você tá diferente, posso te ver? E ela: vou ver se encaixo. Eu falei. De cima, a vista muda. Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio. Sobe no seu lugar. Taca o foda-se, porra!",
+   "letras":1026,
+   "gasto":0,
+   "modelo":"eleven_v3",
+   "dur":71,
+   "prev":[
+    715,
+    4121
+   ],
+   "chance":0.16,
+   "quando":1798842600,
+   "posts":{
+    "tiktok":"6b3778924ded4d9c91de7146"
+   }
   }
  ],
- "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798761264,
+ "aviso":"",
+ "rodou":1798797332,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
  },
  "eleven":{
   "plano":"starter",
-  "usado":5699,
+  "usado":6327,
   "total":30094,
   "renova":1800374788,
-  "livre":24395,
+  "livre":23767,
   "dias":19,
-  "custo":578,
-  "cabem":40,
-  "por_dia":1284,
-  "por_mes":52,
-  "quando":1798761264,
+  "custo":591,
+  "cabem":38,
+  "por_dia":1251,
+  "por_mes":50,
+  "quando":1798797332,
   "custo_letra":0.606
  },
- "letras_medias":953,
+ "letras_medias":975,
  "custo_letra":0.6061,
  "trocados":[
   {
