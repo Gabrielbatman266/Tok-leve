@@ -35,3 +35,9 @@ Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra c
 ## YouTube
 
 Tenta de hora em hora desde as 5:17 (`youtube.yml`) ate conseguir, porque a cota de Shorts do Buffer e dividida entre todos os usuarios e zera as 5h. No plano gratis, 1 Short a cada 24 horas. Em `config.json`, `youtube_modo` decide a vaga: `alternar` (um dia Pina, no outro o video mais visto do TikTok que ainda nao foi), `pina` (sempre a Pina) ou `tiktok` (sempre os videos do TikTok). Ate a data de `youtube_so_sucessos_ate`, vao so os mais vistos do TikTok.
+
+## YouTube sem palavrao (limpo.py)
+- Videos com "foda-se" levam 18+ no YouTube: `youtube.py` nao manda nenhum deles, e `limpo.py` faz 1 Pina limpa por dia so para o canal ("Liga o dane-se").
+- `dados/yt.json`: views, curtidas e % assistida de cada video do canal. `analise.notas_youtube()` usa isso para escolher a historia e o tipo de abertura (p = pergunta, o = ordem).
+- `dados/limpos.json`: o que ja foi feito. Historia nova precisa entrar em `historias.py` e em `ABRE` no `limpo.py`. Conferir com `python prova.py` e `TESTE=1 python limpo.py`.
+- A Pina do TikTok tem prioridade nos creditos do ElevenLabs.
