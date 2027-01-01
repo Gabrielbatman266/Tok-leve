@@ -1,6 +1,14 @@
 {
  "inicio": 1798405887,
  "ultimo_dia": "",
- "postados": {},
+ "postados": {
+  "7709990367390616884": {
+   "buffer": "",
+   "titulo": "Quanto mais você controla, mais ele escapa | Pina e Luca",
+   "dia": "2027-01-01",
+   "quando": 1798829769,
+   "zernio": "6b37f4ada593116fcc4677ed"
+  }
+ },
  "falhas": {}
 }
