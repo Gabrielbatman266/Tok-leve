@@ -1,6 +1,6 @@
 {
- "quando": 1798797458,
- "normal": 1856,
+ "quando": 1798828255,
+ "normal": 1858,
  "temas": {
   "virada": 0.044
  },
@@ -10,9 +10,9 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 83,
-   "views": 1777,
-   "contra_normal": 0.96,
+   "horas": 92,
+   "views": 1825,
+   "contra_normal": 0.98,
    "salvos": 2.6,
    "compart": 0.7
   },
@@ -21,8 +21,8 @@
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 35,
-   "views": 307,
+   "horas": 44,
+   "views": 314,
    "contra_normal": 0.17,
    "salvos": 2.9,
    "compart": 0.3
@@ -32,10 +32,10 @@
    "dia": "2026-12-31",
    "tipo": "pina",
    "nome": "Para de querer ele",
-   "horas": 11,
-   "views": 637,
-   "contra_normal": 0.34,
-   "salvos": 4.2,
+   "horas": 20,
+   "views": 847,
+   "contra_normal": 0.46,
+   "salvos": 3.8,
    "compart": 0.6
   },
   {
@@ -43,11 +43,11 @@
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 59,
-   "views": 665,
+   "horas": 68,
+   "views": 672,
    "contra_normal": 0.36,
-   "salvos": 2.0,
-   "compart": 0.5
+   "salvos": 1.9,
+   "compart": 0.4
   }
  ],
  "escolhas": [
@@ -78,23 +78,23 @@
  ],
  "moldes": {
   "pedestal2": 2.344,
-  "querer2": 2.513,
+  "querer2": 2.514,
   "detetive": 2.278,
   "sol2": 2.197,
-  "corda": 1.963,
-  "oculos": 1.893,
-  "mesa": 1.974,
+  "corda": 1.964,
+  "oculos": 1.894,
+  "mesa": 1.977,
   "textao": 1.859,
-  "jardim": 2.513,
+  "jardim": 2.514,
   "mochila": 2.344,
   "jurado": 2.271,
-  "podio2": 1.968,
-  "gaveta": 1.834,
+  "podio2": 1.969,
+  "gaveta": 1.835,
   "etiqueta": 1.859,
-  "montanha": 1.893,
+  "montanha": 1.894,
   "espelho2": 2.271,
-  "casa": 1.974,
-  "radio": 1.834,
+  "casa": 1.977,
+  "radio": 1.835,
   "coroa": 2.344,
   "filme": 2.197
  }
