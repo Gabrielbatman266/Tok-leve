@@ -1,0 +1,52 @@
+{
+ "videos": [
+  {
+   "dia": "2027-01-01",
+   "h": "querer2",
+   "mae": "7709332359698533652",
+   "tema": "desapego",
+   "tipo": "p",
+   "titulo": "Por que ele some quando você mais quer? | Pina e Luca",
+   "letras": 1066,
+   "dur": 78,
+   "nota": 2.685,
+   "por": "metricool"
+  },
+  {
+   "dia": "2027-01-01",
+   "h": "pedestal2",
+   "mae": "7708817892329999637",
+   "tema": "superior",
+   "tipo": "o",
+   "titulo": "Pare de endeusar esse homem | Pina e Luca",
+   "letras": 1010,
+   "dur": 72,
+   "nota": 2.541,
+   "por": "metricool"
+  },
+  {
+   "dia": "2027-01-01",
+   "h": "jardim",
+   "mae": "7709332359698533652",
+   "tema": "desapego",
+   "tipo": "p",
+   "titulo": "Por que a sua manifestação está demorando? | Pina e Luca",
+   "letras": 995,
+   "dur": 71,
+   "nota": 2.685,
+   "por": "metricool"
+  },
+  {
+   "dia": "2027-01-01",
+   "h": "mochila",
+   "mae": "7708817892329999637",
+   "tema": "foda-se",
+   "tipo": "o",
+   "titulo": "Pare de carregar o que não é seu | Pina e Luca",
+   "letras": 1031,
+   "dur": 74,
+   "nota": 2.541,
+   "por": "metricool"
+  }
+ ]
+}
