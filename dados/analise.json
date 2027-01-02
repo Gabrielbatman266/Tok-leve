@@ -1,6 +1,6 @@
 {
- "quando": 1798831495,
- "normal": 1859,
+ "quando": 1798848514,
+ "normal": 1862.0,
  "temas": {
   "virada": 0.044
  },
@@ -10,44 +10,67 @@
    "dia": "2026-12-28",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 93,
-   "views": 1833,
-   "contra_normal": 0.99,
+   "horas": 98,
+   "views": 1873,
+   "contra_normal": 1.01,
    "salvos": 2.6,
-   "compart": 0.7
+   "compart": 0.7,
+   "segundos": 16.3,
+   "terminou": 3.3,
+   "seguiu": 6
   },
   {
    "id": "7725228221012151558",
    "dia": "2026-12-30",
    "tipo": "pina",
    "nome": "Virada do ano",
-   "horas": 45,
-   "views": 316,
-   "contra_normal": 0.17,
-   "salvos": 2.8,
-   "compart": 0.3
+   "horas": 50,
+   "views": 333,
+   "contra_normal": 0.18,
+   "salvos": 3.3,
+   "compart": 0.3,
+   "segundos": 16.6,
+   "terminou": 2.9,
+   "seguiu": 0
   },
   {
    "id": "7725599071343283457",
    "dia": "2026-12-31",
    "tipo": "pina",
    "nome": "Para de querer ele",
-   "horas": 21,
-   "views": 875,
-   "contra_normal": 0.47,
-   "salvos": 3.7,
-   "compart": 0.6
+   "horas": 26,
+   "views": 936,
+   "contra_normal": 0.5,
+   "salvos": 3.5,
+   "compart": 0.5,
+   "segundos": 17.0,
+   "terminou": 2.8,
+   "seguiu": 3
+  },
+  {
+   "id": "7725970300243856660",
+   "dia": "2027-01-01",
+   "tipo": "pina",
+   "nome": "Tira ele do pedestal",
+   "horas": 2,
+   "views": 235,
+   "contra_normal": 0.13,
+   "salvos": 2.1,
+   "compart": 0.4
   },
   {
    "id": "7724856914324065537",
    "dia": "2026-12-29",
    "tipo": "reposte",
    "nome": "reposte",
-   "horas": 69,
-   "views": 676,
-   "contra_normal": 0.36,
+   "horas": 74,
+   "views": 685,
+   "contra_normal": 0.37,
    "salvos": 1.9,
-   "compart": 0.4
+   "compart": 0.4,
+   "segundos": 17.0,
+   "terminou": 11.5,
+   "seguiu": 1
   }
  ],
  "escolhas": [
@@ -77,25 +100,25 @@
   }
  ],
  "moldes": {
-  "pedestal2": 2.344,
+  "pedestal2": 2.346,
   "querer2": 2.514,
   "detetive": 2.278,
-  "sol2": 2.197,
+  "sol2": 2.198,
   "corda": 1.964,
-  "oculos": 1.894,
-  "mesa": 1.978,
-  "textao": 1.859,
+  "oculos": 1.896,
+  "mesa": 1.981,
+  "textao": 1.86,
   "jardim": 2.514,
-  "mochila": 2.344,
-  "jurado": 2.271,
-  "podio2": 1.969,
-  "gaveta": 1.836,
-  "etiqueta": 1.859,
-  "montanha": 1.894,
-  "espelho2": 2.271,
-  "casa": 1.978,
-  "radio": 1.836,
-  "coroa": 2.344,
-  "filme": 2.197
+  "mochila": 2.346,
+  "jurado": 2.273,
+  "podio2": 1.97,
+  "gaveta": 1.838,
+  "etiqueta": 1.86,
+  "montanha": 1.896,
+  "espelho2": 2.273,
+  "casa": 1.981,
+  "radio": 1.838,
+  "coroa": 2.346,
+  "filme": 2.198
  }
 }
