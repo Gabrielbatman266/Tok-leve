@@ -29,7 +29,7 @@ norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()
 
 def gerar(texto, voz, modelo, pasta, alinhar=True):
     """uma unica geracao por video: nunca repete sozinho, porque cada tentativa cobra de novo"""
-    tag = '[shouting] ' if modelo in ('eleven_v3', 'eleven_v4') else ''
+    tag = '[shouting] ' if modelo in ('eleven_v3', 'eleven_v4', 'eleven_v4_turbo') else ''
     r = chama(f'/v1/text-to-speech/{voz}/with-timestamps?output_format=mp3_44100_128', dict(text=tag + texto, model_id=modelo, language_code='pt', voice_settings=dict(stability=.5, similarity_boost=.8)))
     (pasta / 'voz.mp3').write_bytes(base64.b64decode(r['audio_base64'])); preparar(pasta, pasta / 'voz.mp3')
     P = None

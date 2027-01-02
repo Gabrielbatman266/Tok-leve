@@ -71,10 +71,10 @@ def produzir(z):
     else:
         s = voz.saldo(); R = analise.ler('robo.json', {}); cl = R.get('custo_letra', 1.0); dias = voz.orcamento(s, 1, int(time.time()))['dias']
         hoje = datetime.now(Y.BR).date().isoformat(); faltam = dias - any(v['dia'] == hoje for v in R.get('videos', []))
-        reserva = faltam * cl * R.get('letras_medias', 950) * 1.03; custo = cl * (len(z['x']) + 11)
+        reserva = faltam * cl * R.get('letras_medias', 950) * 1.03; mod = CFG.get('modelo_youtube', CFG['modelo']); z['modelo'] = mod; custo = cl * (.5 if 'flash' in mod or 'turbo' in mod else 1) * (len(z['x']) + 11)
         if s['total'] - s['usado'] - custo < reserva: return print(f'Sem credito sobrando: o que resta ({s["total"] - s["usado"]}) e da Pina do TikTok.')
-        (pasta / 'roteiro.json').write_text(json.dumps(z, ensure_ascii=False)); print(f'{z["titulo"]} ({len(z["x"])} letras)\n{z["x"]}')
-        try: voz.gerar(z['x'], CFG['voz'], CFG['modelo'], pasta)
+        (pasta / 'roteiro.json').write_text(json.dumps(z, ensure_ascii=False)); print(f'{z["titulo"]} ({len(z["x"])} letras, {mod})\n{z["x"]}')
+        try: voz.gerar(z['x'], CFG['voz'], mod, pasta)
         finally:
             if (pasta / 'voz.mp3').exists():
                 pd.mkdir(parents=True, exist_ok=True); [shutil.copy(pasta / n, pd) for n in ('voz.mp3', 'roteiro.json', 'palavras.json') if (pasta / n).exists()]
@@ -103,7 +103,7 @@ def main():
         if not LOTE and not q: return print('Sem horario livre hoje nem amanha.')
         r = produzir(z)
         if not r: return
-        z, mp4, dur = r; reg = dict(dia=hoje, h=h, mae=z['mae'], tema=z['tema'], tipo=z['tipo'], titulo=z['titulo'], letras=len(z['x']), dur=dur, nota=nota)
+        z, mp4, dur = r; reg = dict(dia=hoje, h=h, mae=z['mae'], tema=z['tema'], tipo=z['tipo'], titulo=z['titulo'], letras=len(z['x']), dur=dur, nota=nota, modelo=z.get('modelo', CFG['modelo']))
         if LOTE: (AQ / 'saida/limpos').mkdir(parents=True, exist_ok=True); shutil.copy(mp4, AQ / f'saida/limpos/{h}.mp4'); reg['por'] = 'metricool'
         else:
             tags = re.findall(r'#\w+', CFG['hashtags']); desc = '\n\n'.join((z['titulo'], CFG['descricao'], ' '.join(tags)))

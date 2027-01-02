@@ -1,6 +1,6 @@
 # Tok Leve: robô da Pina
 
-Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra com o Will, anima e agenda no TikTok e no YouTube. Não gasta Claude. Gasta cerca de 930 créditos do ElevenLabs por vídeo.
+Todo dia o robô mede os vídeos, escolhe o roteiro com maior previsão, narra com o Will, anima e agenda no TikTok e no YouTube. Não gasta Claude. Gasta cerca de 620 créditos do ElevenLabs por vídeo do TikTok (v3) e 310 por vídeo do YouTube (v4 Turbo; troque em `modelo_youtube` no `config.json`).
 
 ## Ligar
 1. Conecte TikTok e YouTube no Buffer: https://publish.buffer.com/settings/channels
