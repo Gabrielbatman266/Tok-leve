@@ -147,6 +147,14 @@
      2,
      13,
      49
+    ],
+    [
+     1798881622,
+     1901,
+     328,
+     2,
+     13,
+     49
     ]
    ]
   },
@@ -249,6 +257,14 @@
      1,
      1,
      11
+    ],
+    [
+     1798881622,
+     341,
+     58,
+     1,
+     1,
+     11
     ]
    ]
   },
@@ -313,6 +329,14 @@
      1,
      5,
      33
+    ],
+    [
+     1798881622,
+     964,
+     146,
+     1,
+     5,
+     36
     ]
    ]
   },
@@ -345,31 +369,60 @@
      2,
      1,
      5
+    ],
+    [
+     1798881622,
+     321,
+     55,
+     2,
+     2,
+     7
     ]
    ]
+  },
+  {
+   "dia":"2027-01-02",
+   "h":"jardim",
+   "mae":"7709332359698533652",
+   "tema":"desapego",
+   "nome":"Para de desenterrar",
+   "texto":"Taca o foda-se pro Luca, caralho! A Pina plantou o amor do Luca e não deixava a terra em paz. De manhã cavava pra ver se nasceu. De tarde cavava de novo. De noite chorava em cima do buraco: por que não cresce? Até que ela foi falar com o Jeff, o cara mais inteligente do mundo. Pina, porque você não para de desenterrar. Quem confere toda hora assume que não vai nascer. Planta, rega e vai viver. Tira a mão dessa terra, porra. Então taca o foda-se, caralho! Não nasceu hoje? Foda-se! Não deu sinal? Foda-se! Tá demorando? Foda-se! E a Pina tacou. Lavou a mão e foi cuidar do resto do jardim. Tinha amizade precisando de água. Tinha sonho morrendo de sede. Ela regou tudo, menos a ansiedade. E um dia acordou no meio de um monte de flor. No meio das flores tava o Luca, todo sem jeito: posso ficar? E ela: pode, mas não pisa na grama. Eu falei. O que você solta, cresce. Quer saber o que as cartas dizem sobre a sua pessoa? Tira suas três de graça no link da bio. Para de desenterrar. Taca o foda-se, porra!",
+   "letras":1007,
+   "gasto":0,
+   "modelo":"eleven_v3",
+   "dur":71,
+   "prev":[
+    608,
+    3575
+   ],
+   "chance":0.136,
+   "quando":1798929000,
+   "posts":{
+    "tiktok":"6b38c1d26f411e80c7f6ffe5"
+   }
   }
  ],
- "aviso":"O vídeo de hoje já foi feito.",
- "rodou":1798848510,
+ "aviso":"",
+ "rodou":1798881622,
  "canais":{
   "tiktok":"jeffinsane",
   "youtube":"JeffInsane"
  },
  "eleven":{
   "plano":"starter",
-  "usado":9469,
+  "usado":10086,
   "total":30094,
   "renova":1800374788,
-  "livre":20625,
+  "livre":20008,
   "dias":18,
-  "custo":591,
-  "cabem":33,
-  "por_dia":1146,
+  "custo":597,
+  "cabem":31,
+  "por_dia":1112,
   "por_mes":50,
-  "quando":1798848510,
+  "quando":1798881622,
   "custo_letra":0.606
  },
- "letras_medias":975,
+ "letras_medias":985,
  "custo_letra":0.6061,
  "trocados":[
   {
